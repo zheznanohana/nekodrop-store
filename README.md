@@ -28,6 +28,12 @@ After a merge, CI packs each module (published as a release `<id>-<version>`), p
 
 合并后 CI 打包每个模块（发布为 `<id>-<version>` 的 Release），把 SHA-256 写进 `index.json` 并签名。nekodrop 内置公钥，签名不对的目录直接忽略，所以镜像只能转发，改不了内容。
 
+## Key rotation / 换密钥
+
+nekodrop trusts two keys: the CI key (secret `STORE_SIGNING_KEY`) and an offline backup that never goes into CI. If the CI key is lost or leaked, sign `index.json` with the backup by hand (`openssl dgst -sha256 -sign backup.pem index.json | base64 -w0`), commit it as `index.json.sig`, and release a nekodrop that trusts a new pair. `index.json.sig` may hold one signature per line during the change.
+
+nekodrop 信任两把密钥：CI 用的（secret `STORE_SIGNING_KEY`）和一把从不进 CI 的离线备用钥。CI 密钥丢失或泄露时，用备用钥手动签 `index.json`，再发一个信任新密钥对的 nekodrop。换钥期间 `index.json.sig` 可以每行一个签名。
+
 ## Maintainer setup / 维护者设置
 
 - Secret `STORE_SIGNING_KEY`: the ECDSA P-256 private key (PEM) whose public key is in nekodrop's `StoreCatalog.cs`.
