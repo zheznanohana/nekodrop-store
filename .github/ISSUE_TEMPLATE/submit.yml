@@ -1,0 +1,49 @@
+name: Submit a module / 提交模块
+description: Opened by nekodrop's "Submit to the store" button. / 由 nekodrop 的「上传到商店」按钮打开。
+title: "Submit "
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Drop the `.nekoplugin.zip` file nekodrop showed you into the **Package** box, then submit. The store checks it and opens a pull request; the maintainer reviews it before it is listed.
+        把 nekodrop 显示的 `.nekoplugin.zip` 文件拖进 **Package** 框，然后提交。商店会自动检查并开一个 PR，维护者审核通过后才会上架。
+  - type: input
+    id: id
+    attributes:
+      label: Module id
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: Package
+      description: Drag the .nekoplugin.zip here. / 把 .nekoplugin.zip 拖到这里。
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What it does / 功能说明
+      description: Source code link, what the permissions are for. / 源码地址、每项权限的用途。
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I wrote this module or may publish it, and it does nothing hidden. / 这个模块是我写的或我有权发布，没有隐藏的行为。
+          required: true

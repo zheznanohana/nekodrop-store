@@ -1,0 +1,61 @@
+# After the maintainer merges a pull request: pack the modules, publish each new
+# package as a release (tag <id>-<version>), write index.json and sign it with
+# the store key (secret STORE_SIGNING_KEY, ECDSA P-256 PEM). nekodrop accepts
+# the official list only with this signature.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', 'mappings/**', 'tools/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python tools/store.py build dist
+      - name: Release new packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          index = json.load(open('dist/index.json', encoding='utf-8'))
+          for e in index['plugins']:
+              tag = e.pop('tag', None); name = e.pop('file', None)
+              if not tag:
+                  continue
+              exists = subprocess.run(['gh', 'release', 'view', tag], capture_output=True).returncode == 0
+              if not exists:
+                  m = e['manifest']
+                  subprocess.run(['gh', 'release', 'create', tag, f'dist/{name}', '--title', f"{m['id']} {m['version']}",
+                                  '--notes', f"SHA-256 {e['sha256']}"], check=True)
+          json.dump(index, open('index.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          open('index.json', 'a', encoding='utf-8').write('\n')
+          PY
+      - name: Sign
+        env:
+          STORE_SIGNING_KEY: ${{ secrets.STORE_SIGNING_KEY }}
+        run: |
+          test -n "$STORE_SIGNING_KEY" || { echo "STORE_SIGNING_KEY is not set"; exit 1; }
+          umask 077
+          printf '%s\n' "$STORE_SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
+          openssl dgst -sha256 -sign "$RUNNER_TEMP/key.pem" -out "$RUNNER_TEMP/sig.der" index.json
+          base64 -w0 "$RUNNER_TEMP/sig.der" > index.json.sig
+          rm -f "$RUNNER_TEMP/key.pem"
+      - name: Commit index
+        run: |
+          git config user.name "nekodrop-store"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json index.json.sig
+          git diff --cached --quiet || git commit -m "Update index.json [skip ci]"
+          git push

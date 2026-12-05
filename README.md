@@ -1,0 +1,35 @@
+# nekodrop-store
+
+The official module store of [nekodrop](https://github.com/zheznanohana/nekodrop). nekodrop shows it in **Settings → Store**; every module here was reviewed by the maintainer before it was listed. How to write a module: [MODULE-GUIDE.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/MODULE-GUIDE.md).
+
+nekodrop 的官方模块商店，显示在 nekodrop 的「设置 → 商店」里。这里的每个模块都经过维护者审核才上架。怎么写模块见 [MODULE-GUIDE.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/MODULE-GUIDE.md)。
+
+## Submitting a module / 提交模块
+
+1. **Source / 源码**: a pull request adding `plugins/<id>/` (the module folder, `plugin.json` at its root). / 提 PR，新增 `plugins/<id>/`。
+2. **Mapping / 映射**: keep the module in your own repository and add `mappings/<id>.json`: / 模块留在你自己的仓库，新增 `mappings/<id>.json`：
+
+   ```json
+   { "repo": "you/your-module", "tag": "v1.0.0", "asset": "com.you.module-1.0.0.nekoplugin", "sha256": "…" }
+   ```
+
+   Each new version is a new pull request. / 每个新版本再提一次 PR。
+3. **From the app / 从 App 上传**: nekodrop → Settings → Store → **Submit to the store…**. It opens the submission form here; drop the file in. A pull request is made from it automatically. / 「设置 → 商店 → 上传到商店…」会打开这里的提交表单，把文件拖进去，会自动生成 PR。
+
+## Review / 审核
+
+Before merging, the maintainer reads the module: what it runs, the permissions it asks for and why, and where it sends data. Modules must use manifest `"api": 2`, may not use `org.nekodrop.` ids, and must name a publisher. `tools/store.py validate` runs on every pull request.
+
+合并前维护者会看：它运行什么、申请了哪些权限和原因、数据发到哪里。模块必须是 `"api": 2`，不能用 `org.nekodrop.` 开头的 id，必须写发布者。每个 PR 都会自动跑 `tools/store.py validate`。
+
+## How the list is trusted / 目录怎么保证可信
+
+After a merge, CI packs each module (published as a release `<id>-<version>`), pins its SHA-256 in `index.json` and signs `index.json` (`index.json.sig`, ECDSA P-256). nekodrop has the public key built in and ignores a list whose signature does not check, so mirrors can carry the files but cannot change them.
+
+合并后 CI 打包每个模块（发布为 `<id>-<version>` 的 Release），把 SHA-256 写进 `index.json` 并签名。nekodrop 内置公钥，签名不对的目录直接忽略，所以镜像只能转发，改不了内容。
+
+## Maintainer setup / 维护者设置
+
+- Secret `STORE_SIGNING_KEY`: the ECDSA P-256 private key (PEM) whose public key is in nekodrop's `StoreCatalog.cs`.
+- Settings → Actions → General: allow GitHub Actions to create pull requests (for app submissions).
+- Labels: `submission`.

@@ -1,0 +1,56 @@
+# Submissions from nekodrop's "Submit to the store" (an issue with the
+# "submission" label): check the attached package and open a pull request
+# adding plugins/<id>/. The maintainer reviews that pull request like any other.
+# The issue text is untrusted: it reaches tools/store.py only as ISSUE_BODY,
+# never through the shell.
+name: submission
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  submission:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check and unpack
+        id: unpack
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -o pipefail
+          python tools/store.py submission "$RUNNER_TEMP" 2>&1 | tee "$RUNNER_TEMP/result.txt"
+      - name: Open the pull request
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          . "$RUNNER_TEMP/submission.env"
+          branch="submission/$ID-$VERSION"
+          git config user.name "nekodrop-store"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add "plugins/$ID"
+          git commit -m "Add $ID $VERSION (submitted in #$ISSUE)"
+          git push -f origin "$branch"
+          url=$(gh pr list --head "$branch" --json url --jq '.[0].url')
+          if [ -z "$url" ]; then
+            url=$(gh pr create --head "$branch" --base main --title "Add $ID $VERSION" --body "Submitted from the app in #$ISSUE. Review the module before merging.")
+          fi
+          gh issue comment "$ISSUE" --body "Checked. Pull request for review: $url"
+      - name: Say what was wrong
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          { echo "The submission did not pass the checks:"; echo '```'; tail -n 20 "$RUNNER_TEMP/result.txt" 2>/dev/null; echo '```'; echo "Edit the issue to try again."; } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
