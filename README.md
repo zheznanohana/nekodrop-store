@@ -16,11 +16,17 @@ nekodrop 的官方模块商店，显示在 nekodrop 的「设置 → 商店」�
    Each new version is a new pull request. / 每个新版本再提一次 PR。
 3. **From the app / 从 App 上传**: nekodrop → Settings → Store → **Submit to the store…**. It opens the submission form here; drop the file in. A pull request is made from it automatically. / 「设置 → 商店 → 上传到商店…」会打开这里的提交表单，把文件拖进去，会自动生成 PR。
 
+## Submitting a theme / 提交主题
+
+A pull request adding `themes/<id>/` with `<id>.nekotheme` (single JSON or ZIP pack, as in nekodrop's [THEMES.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/THEMES.md)) and a `preview.png` (or `.jpg` / `.webp`, at most 2 MB). Check it first with `nekodrop.exe --validate-theme <id>.nekotheme`. Themes are listed in the same signed `index.json` (`"themes"`, `"type": "theme"`) and installed per user, without administrator rights.
+
+提 PR 新增 `themes/<id>/`：`<id>.nekotheme`（单个 JSON 或 ZIP 包，格式见 [THEMES.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/THEMES.md)）和一张 `preview.png`（或 `.jpg` / `.webp`，不超过 2 MB）。提交前先用 `nekodrop.exe --validate-theme <id>.nekotheme` 检查。主题写在同一个签名的 `index.json` 里（`"themes"`，`"type": "theme"`），装在用户目录，不需要管理员权限。
+
 ## Review / 审核
 
-Before merging, the maintainer reads the module: what it runs, the permissions it asks for and why, and where it sends data. Modules must use manifest `"api": 2`, may not use `org.nekodrop.` ids, and must name a publisher. `tools/store.py validate` runs on every pull request.
+Before merging, the maintainer reads the module: what it runs, the permissions it asks for and why, and where it sends data. Modules must use manifest `"api": 2`, may not use `org.nekodrop.` ids, and must name a publisher. A theme may contain only `theme.json`, a sandboxed `styles.xaml`, images in `assets/` and fonts in `fonts/` — no scripts or programs; `author` is required and the id must not be a built-in one. `tools/store.py validate` runs on every pull request.
 
-合并前维护者会看：它运行什么、申请了哪些权限和原因、数据发到哪里。模块必须是 `"api": 2`，不能用 `org.nekodrop.` 开头的 id，必须写发布者。每个 PR 都会自动跑 `tools/store.py validate`。
+合并前维护者会看：它运行什么、申请了哪些权限和原因、数据发到哪里。模块必须是 `"api": 2`，不能用 `org.nekodrop.` 开头的 id，必须写发布者。主题只能包含 `theme.json`、受沙盒限制的 `styles.xaml`、`assets/` 里的图片和 `fonts/` 里的字体，不能带脚本或程序；必须写 `author`，id 不能和内置主题重名。每个 PR 都会自动跑 `tools/store.py validate`。
 
 ## How the list is trusted / 目录怎么保证可信
 

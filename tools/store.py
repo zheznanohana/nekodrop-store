@@ -1,7 +1,7 @@
 """nekodrop-store tools (Python 3.11+, standard library only).
 
-    python tools/store.py validate            check plugins/ and mappings/ (pull requests)
-    python tools/store.py build <out>         pack plugins/, fetch mappings/, write <out>/index.json
+    python tools/store.py validate            check plugins/, mappings/ and themes/ (pull requests)
+    python tools/store.py build <out>         pack plugins/, fetch mappings/, list themes/, write <out>/index.json
     python tools/store.py submission <dir>    turn an app submission (issue) into plugins/<id>/
 
 The rules follow nekodrop's own checks (app/client/Plugins.cs in the nekodrop
@@ -29,6 +29,26 @@ PERMISSIONS = {'lan', 'send-files', 'receive-files', 'notify', 'open-url', 'clip
 CATEGORIES = {'ui', 'protocol', 'account', 'integration', 'tool'}
 SETTING_TYPES = {'switch', 'text', 'number', 'choice', 'folder', 'secret'}
 MAX_PACKAGE = 512 * 1024 * 1024
+
+# Themes (nekodrop's app/client/Theme.cs): a .nekotheme is one JSON file or a ZIP
+# with theme.json, an optional sandboxed styles.xaml, images in assets/ and fonts
+# in fonts/. The store is stricter than the app: nothing else may be inside.
+THEME_ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,47}$')
+THEME_RESERVED = {'system', 'colourful', 'blue', 'indigo', 'teal', 'rose', 'ink', 'comic', 'macos', 'default', 'custom'}
+THEME_IMAGES = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.ico'}
+THEME_FONTS = {'.ttf', '.otf'}
+PREVIEW_IMAGES = {'preview.png', 'preview.jpg', 'preview.jpeg', 'preview.webp'}
+MAX_THEME_JSON = 256 * 1024
+MAX_THEME_PACK = 16 * 1024 * 1024
+MAX_THEME_ENTRIES = 64
+MAX_THEME_ASSET = 4 * 1024 * 1024
+MAX_THEME_XAML = 256 * 1024
+MAX_PREVIEW = 2 * 1024 * 1024
+# styles.xaml may only describe looks. nekodrop's XAML sandbox (ThemeXamlSandbox.cs)
+# enforces its whitelist on install; the store also refuses these outright.
+XAML_FORBIDDEN = re.compile(r'<!DOCTYPE|<!ENTITY|ObjectDataProvider|x:Code|x:Class|XamlReader|'
+                            r'System\.(?:IO|Diagnostics|Reflection|Net|Runtime)|\bProcess\b|'
+                            r'(?:https?|file|ftp|pack)://(?!schemas\.microsoft\.com/winfx/2006/xaml)', re.IGNORECASE)
 
 
 class Bad(Exception):
@@ -173,6 +193,110 @@ def entry_for(mid, kind, path, offline=False):
     return None, {'manifest': m, 'download': mp['download'], 'sha256': sha, 'size': len(data), 'repo': mp['repo']}
 
 
+def check_theme_manifest(m, folder_id):
+    def need(cond, why):
+        if not cond:
+            raise Bad(why)
+    need(isinstance(m, dict), 'theme.json must be an object')
+    need(m.get('schemaVersion') in (1, 2), 'schemaVersion must be 1 or 2')
+    tid = m.get('id', '')
+    need(isinstance(tid, str) and THEME_ID.match(tid), f'theme id "{tid}" must be 1-48 of a-z 0-9 _ -')
+    need(tid not in THEME_RESERVED, f'"{tid}" is a built-in theme id')
+    need(tid == folder_id, f'the folder must be named after the theme id ({tid})')
+    name = m.get('name')
+    if isinstance(name, dict):
+        name = name.get('en') or next((v for v in name.values() if isinstance(v, str) and v.strip()), '')
+    need(isinstance(name, str) and 0 < len(name.strip()) <= 80, 'name is missing or longer than 80 characters')
+    need(isinstance(m.get('author', ''), str) and m.get('author', '').strip(), 'author is missing (the store shows who made it)')
+    need(isinstance(m.get('version', ''), str), 'version must be text')
+    return tid, name.strip(), m['author'].strip(), m.get('version', '').strip()
+
+
+def read_theme(data, folder_id):
+    """(id, name, author, version) of a .nekotheme, after the store's safety checks."""
+    if not 0 < len(data) <= MAX_THEME_PACK:
+        raise Bad('the theme must be between 1 byte and 16 MB')
+    if not data.startswith(b'PK'):
+        if len(data) > MAX_THEME_JSON:
+            raise Bad('a single-file theme must be at most 256 KB')
+        try:
+            return check_theme_manifest(json.loads(data.decode('utf-8-sig')), folder_id)
+        except (UnicodeDecodeError, json.JSONDecodeError) as e:
+            raise Bad(f'not a JSON theme or a ZIP pack: {e}')
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+    except zipfile.BadZipFile:
+        raise Bad('not a valid ZIP theme pack')
+    infos = z.infolist()
+    if len(infos) > MAX_THEME_ENTRIES:
+        raise Bad(f'at most {MAX_THEME_ENTRIES} files in a theme pack')
+    total = 0
+    manifest = None
+    for info in infos:
+        n = info.filename
+        if n.startswith('/') or '..' in n.split('/') or ':' in n or '\\' in n:
+            raise Bad(f'unsafe path in the theme: {n}')
+        if n.endswith('/'):
+            continue
+        if info.file_size > MAX_THEME_ASSET or info.flag_bits & 0x1:
+            raise Bad(f'{n}: larger than 4 MB or encrypted')
+        total += info.file_size
+        if total > 64 * 1024 * 1024:
+            raise Bad('the theme unpacks to more than 64 MB')
+        ext = os.path.splitext(n)[1].lower()
+        if n == 'theme.json':
+            if info.file_size > MAX_THEME_JSON:
+                raise Bad('theme.json is larger than 256 KB')
+            manifest = json.loads(z.read(n).decode('utf-8-sig'))
+        elif n == 'styles.xaml':
+            if info.file_size > MAX_THEME_XAML:
+                raise Bad('styles.xaml is larger than 256 KB')
+            bad = XAML_FORBIDDEN.search(z.read(n).decode('utf-8-sig', 'replace'))
+            if bad:
+                raise Bad(f'styles.xaml contains "{bad.group(0)}", which a theme may not use')
+        elif n.startswith('assets/') and ext in THEME_IMAGES:
+            pass
+        elif n.startswith('fonts/') and n.count('/') == 1 and ext in THEME_FONTS:
+            pass
+        else:
+            raise Bad(f'{n}: a theme may contain only theme.json, styles.xaml, images in assets/ and .ttf/.otf in fonts/')
+    if manifest is None:
+        raise Bad('the theme pack has no theme.json at its root')
+    return check_theme_manifest(manifest, folder_id)
+
+
+def themes():
+    """(id, folder) for every theme folder."""
+    return [(d.name, d) for d in sorted((ROOT / 'themes').glob('*/')) if d.is_dir()]
+
+
+def theme_entry(tid, folder):
+    """The index entry for themes/<id>/: <id>.nekotheme and an optional preview image."""
+    files = {p.name for p in folder.iterdir() if p.is_file()}
+    package = f'{tid}.nekotheme'
+    if package not in files:
+        raise Bad(f'themes/{tid}/ must contain {package}')
+    previews = sorted(files & PREVIEW_IMAGES)
+    extra = files - {package, 'README.md'} - PREVIEW_IMAGES
+    if extra:
+        raise Bad(f'themes/{tid}/: unexpected files {", ".join(sorted(extra))}')
+    if len(previews) > 1:
+        raise Bad(f'themes/{tid}/: only one preview image')
+    data = (folder / package).read_bytes()
+    _, name, author, version = read_theme(data, tid)
+    base = f'https://raw.githubusercontent.com/{REPO}/main/themes/{tid}/'
+    entry = {'type': 'theme', 'id': tid, 'name': name, 'author': author, 'version': version,
+             'download': base + package, 'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data)}
+    if previews:
+        pdata = (folder / previews[0]).read_bytes()
+        if not 0 < len(pdata) <= MAX_PREVIEW:
+            raise Bad(f'themes/{tid}/{previews[0]}: at most 2 MB')
+        if not (pdata.startswith(b'\x89PNG') or pdata.startswith(b'\xff\xd8') or pdata[8:12] == b'WEBP'):
+            raise Bad(f'themes/{tid}/{previews[0]}: not a PNG, JPEG or WebP image')
+        entry['preview'] = base + previews[0]
+    return entry
+
+
 def cmd_validate():
     problems = []
     for mid, kind, path in sources():
@@ -181,6 +305,12 @@ def cmd_validate():
             print(f'ok  {mid} ({kind})')
         except (Bad, ValueError, OSError) as e:
             problems.append(f'{mid}: {e}')
+    for tid, folder in themes():
+        try:
+            theme_entry(tid, folder)
+            print(f'ok  {tid} (theme)')
+        except (Bad, ValueError, OSError) as e:
+            problems.append(f'theme {tid}: {e}')
     for p in problems:
         print('FAIL ' + p)
     return 1 if problems else 0
@@ -195,9 +325,10 @@ def cmd_build(out):
         if data is not None:
             (out / entry['file']).write_bytes(data)
         plugins.append(entry)
-    index = {'format': 1, 'plugins': plugins}
+    listed = [theme_entry(tid, folder) for tid, folder in themes()]
+    index = {'format': 1, 'plugins': plugins, 'themes': listed}
     (out / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'{len(plugins)} modules')
+    print(f'{len(plugins)} modules, {len(listed)} themes')
     return 0
 
 

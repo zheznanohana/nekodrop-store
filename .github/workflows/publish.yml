@@ -6,7 +6,7 @@ name: publish
 on:
   push:
     branches: [main]
-    paths: ['plugins/**', 'mappings/**', 'tools/**', '.github/workflows/publish.yml']
+    paths: ['plugins/**', 'mappings/**', 'themes/**', 'tools/**', '.github/workflows/publish.yml']
   workflow_dispatch:
 permissions:
   contents: write
