@@ -27,7 +27,7 @@ GH_REPO = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$')
 KEY = re.compile(r'^[A-Za-z][A-Za-z0-9_]{0,31}$')
 PERMISSIONS = {'lan', 'send-files', 'receive-files', 'notify', 'open-url', 'clipboard'}
 CATEGORIES = {'ui', 'protocol', 'account', 'integration', 'tool'}
-SETTING_TYPES = {'switch', 'text', 'number', 'choice', 'folder'}
+SETTING_TYPES = {'switch', 'text', 'number', 'choice', 'folder', 'secret'}
 MAX_PACKAGE = 512 * 1024 * 1024
 
 
