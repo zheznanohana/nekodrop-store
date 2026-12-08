@@ -26,9 +26,9 @@ SHA = re.compile(r'^[0-9a-f]{64}$')
 GH_REPO = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$')
 KEY = re.compile(r'^[A-Za-z][A-Za-z0-9_]{0,31}$')
 PERMISSIONS = {'lan', 'send-files', 'receive-files', 'notify', 'open-url', 'clipboard', 'internet',
-               'bluetooth', 'wifi', 'local-apps', 'clipboard-read'}
-# These came with nekodrop 2.8.0; older versions refuse a manifest that names them.
-PERMISSIONS_2_8 = {'bluetooth', 'wifi', 'local-apps', 'clipboard-read'}
+               'bluetooth', 'wifi', 'local-apps', 'clipboard-read', 'dialog'}
+# The nekodrop each of these came with; older versions refuse a manifest that names them.
+PERMISSION_SINCE = {'bluetooth': (2, 8, 0), 'wifi': (2, 8, 0), 'local-apps': (2, 8, 0), 'clipboard-read': (2, 8, 0), 'dialog': (2, 8, 6)}
 CATEGORIES = {'ui', 'protocol', 'account', 'integration', 'tool'}
 SETTING_TYPES = {'switch', 'text', 'number', 'choice', 'folder', 'secret'}
 MAX_PACKAGE = 512 * 1024 * 1024
@@ -80,10 +80,11 @@ def check_manifest(m, folder_id=None):
     need(isinstance(target, str) and target and '..' not in target and not os.path.isabs(target), 'entry must be a file inside the module')
     perms = m.get('permissions') or []
     need(isinstance(perms, list) and all(p in PERMISSIONS for p in perms), f'permissions must be some of {sorted(PERMISSIONS)}')
-    if PERMISSIONS_2_8 & set(perms):
-        low = str(m.get('minNekodrop', ''))
-        need(VERSION.match(low) and tuple(map(int, low.split('.'))) >= (2, 8),
-             f'{sorted(PERMISSIONS_2_8 & set(perms))} need "minNekodrop": "2.8.0" or later')
+    low = str(m.get('minNekodrop', ''))
+    low = (tuple(map(int, low.split('.'))) + (0, 0))[:4] if VERSION.match(low) else (0,)
+    for p in perms:
+        since = PERMISSION_SINCE.get(p, (0,))
+        need(low >= since, f'"{p}" needs "minNekodrop": "{".".join(map(str, since))}" or later')
     fw = m.get('firewall') or []
     need(len(fw) <= 8, 'at most 8 firewall rules')
     need(not fw or 'lan' in perms, 'firewall rules need the "lan" permission')
