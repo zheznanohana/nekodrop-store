@@ -547,9 +547,9 @@
           "zh-Hant": "透過內嵌 Tailscale Taildrop 在 Tailnet 裝置間傳送與接收檔案，無需安裝桌面版 Tailscale 用戶端。",
           "ja": "デスクトップ版 Tailscale クライアントなしで、組み込み Tailscale Taildrop 経由で Tailnet デバイスとファイルを送受信します。"
         },
-        "version": "1.0.0",
+        "version": "1.0.1",
         "kind": "integration",
-        "category": "protocol",
+        "category": "integration",
         "minNekodrop": "3.0.0",
         "entry": {
           "type": "exe",
@@ -674,9 +674,9 @@
         "publisher": "zheznanohana",
         "homepage": "https://github.com/zheznanohana/nekodrop-plugin-taildrop"
       },
-      "download": "https://github.com/zheznanohana/nekodrop-plugin-taildrop/releases/download/v1.0.0/io.github.zheznanohana.taildrop-1.0.0.nekoplugin",
-      "sha256": "846f7084450ac16dde314783aaab637debc2a47b43f7bca79e61ac669f4148aa",
-      "size": 9102417,
+      "download": "https://github.com/zheznanohana/nekodrop-plugin-taildrop/releases/download/v1.0.1/io.github.zheznanohana.taildrop-1.0.1.nekoplugin",
+      "sha256": "96bfa68903bab3eb0be4d15964669b29d9d0b5574263734a8e89097becfad57a",
+      "size": 9057982,
       "repo": "zheznanohana/nekodrop-plugin-taildrop"
     }
   ],
