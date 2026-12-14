@@ -4,7 +4,8 @@
     python tools/store.py build <out>         pack plugins/, fetch mappings/, list themes/, write <out>/index.json
     python tools/store.py submission <dir>    turn an app submission (issue) into plugins/<id>/
 
-The rules follow nekodrop's own checks (app/client/Plugins.cs in the nekodrop
+The rules follow nekodrop's own checks (app/NekoDrop.Core/Modules/Plugins.cs
+and rust/crates/nekodrop-contracts/src/plugin_manifest.rs in the nekodrop
 repository); nekodrop checks every package again when it installs it. Nothing
 here runs code from a module.
 """
@@ -25,19 +26,38 @@ VERSION = re.compile(r'^\d{1,4}(\.\d{1,4}){1,3}$')
 SHA = re.compile(r'^[0-9a-f]{64}$')
 GH_REPO = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$')
 KEY = re.compile(r'^[A-Za-z][A-Za-z0-9_]{0,31}$')
+ENTRY = re.compile(r'^[A-Za-z0-9_.\-/\\]{1,120}$')
+MIN_STORE_API = 2
+MAX_STORE_API = 3
+V2_KINDS = {'transport'}
+V3_KINDS = {'transport', 'integration'}
 PERMISSIONS = {'lan', 'send-files', 'receive-files', 'notify', 'open-url', 'clipboard', 'internet',
-               'bluetooth', 'wifi', 'local-apps', 'clipboard-read', 'dialog'}
+               'bluetooth', 'wifi', 'local-apps', 'clipboard-read', 'dialog',
+               'service-state', 'send-urls', 'network-events'}
+V3_ONLY_PERMISSIONS = {'service-state', 'send-urls', 'network-events'}
 # The nekodrop each of these came with; older versions refuse a manifest that names them.
-PERMISSION_SINCE = {'bluetooth': (2, 8, 0), 'wifi': (2, 8, 0), 'local-apps': (2, 8, 0), 'clipboard-read': (2, 8, 0), 'dialog': (2, 8, 6)}
+PERMISSION_SINCE = {
+    'bluetooth': (2, 8, 0),
+    'wifi': (2, 8, 0),
+    'local-apps': (2, 8, 0),
+    'clipboard-read': (2, 8, 0),
+    'dialog': (2, 8, 6),
+    'service-state': (3, 0, 0),
+    'send-urls': (3, 0, 0),
+    'network-events': (3, 0, 0),
+}
+CAPABILITIES = {'send-urls', 'dynamic-network', 'radio-yield', 'qr-pairing', 'relay-eligible'}
 CATEGORIES = {'ui', 'protocol', 'account', 'integration', 'tool'}
 SETTING_TYPES = {'switch', 'text', 'number', 'choice', 'folder', 'secret'}
 MAX_PACKAGE = 512 * 1024 * 1024
+MAX_PACKAGE_ENTRIES = 20000
+MAX_MANIFEST_JSON = 64 * 1024
 
 # Themes (nekodrop's app/client/Theme.cs): a .nekotheme is one JSON file or a ZIP
 # with theme.json, an optional sandboxed styles.xaml, images in assets/ and fonts
 # in fonts/. The store is stricter than the app: nothing else may be inside.
 THEME_ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,47}$')
-THEME_RESERVED = {'system', 'colourful', 'blue', 'indigo', 'teal', 'rose', 'ink', 'comic', 'macos', 'default', 'custom'}
+THEME_RESERVED = {'system', 'auto', 'colourful', 'blue', 'indigo', 'teal', 'rose', 'ink', 'comic', 'macos', 'default', 'custom'}
 THEME_IMAGES = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.ico'}
 THEME_FONTS = {'.ttf', '.otf'}
 PREVIEW_IMAGES = {'preview.png', 'preview.jpg', 'preview.jpeg', 'preview.webp'}
@@ -59,34 +79,66 @@ class Bad(Exception):
 
 
 def check_manifest(m, folder_id=None):
-    """The store's rules: nekodrop's api 2 manifest, nothing reserved."""
+    """The store's rules: nekodrop's api 2/3 manifest with a native .exe entry, nothing reserved."""
     def need(cond, why):
         if not cond:
             raise Bad(why)
     need(isinstance(m, dict), 'plugin.json must be an object')
-    need(m.get('api') == 2, '"api": 2 is required in the store')
+    api = m.get('api')
+    need(isinstance(api, int) and not isinstance(api, bool) and MIN_STORE_API <= api <= MAX_STORE_API,
+         '"api": 2 or 3 is required in the store')
     mid = m.get('id', '')
     need(isinstance(mid, str) and ID.match(mid), f'id "{mid}" must be 3-64 of a-z 0-9 . -')
     need(not mid.startswith('org.nekodrop.'), 'ids under org.nekodrop. are reserved')
     need(folder_id is None or folder_id == mid, f'the folder or file must be named after the id ({mid})')
     need(isinstance(m.get('version'), str) and VERSION.match(m['version']), 'version must look like 1.2.3')
-    need(m.get('kind') == 'transport', 'kind must be "transport"')
+    allowed_kinds = V3_KINDS if api >= 3 else V2_KINDS
+    need(m.get('kind') in allowed_kinds, f'kind must be one of {sorted(allowed_kinds)} for api {api}')
     need(m.get('category', 'protocol') in CATEGORIES, 'unknown category')
     need(m.get('name'), 'name is missing')
     need(m.get('publisher'), 'publisher is missing (the store shows who made it)')
-    entry = m.get('entry') or {}
-    need(entry.get('type') in ('python', 'exe'), 'entry.type must be python or exe')
-    target = entry.get('script' if entry.get('type') == 'python' else 'program', '')
-    need(isinstance(target, str) and target and '..' not in target and not os.path.isabs(target), 'entry must be a file inside the module')
-    perms = m.get('permissions') or []
-    need(isinstance(perms, list) and all(p in PERMISSIONS for p in perms), f'permissions must be some of {sorted(PERMISSIONS)}')
-    low = str(m.get('minNekodrop', ''))
-    low = (tuple(map(int, low.split('.'))) + (0, 0))[:4] if VERSION.match(low) else (0,)
+    raw_min = m.get('minNekodrop')
+    if raw_min is not None and raw_min != '':
+        need(isinstance(raw_min, str) and VERSION.match(raw_min.strip()), 'minNekodrop must look like 3.0.0')
+        low = (tuple(map(int, raw_min.strip().split('.'))) + (0, 0, 0))[:4]
+    else:
+        low = (0, 0, 0, 0)
+    if api >= 3:
+        need(low >= (3, 0, 0, 0), 'api 3 modules need "minNekodrop": "3.0.0" or later')
+    entry = m.get('entry')
+    need(isinstance(entry, dict), '"entry" is missing')
+    need(entry.get('type') == 'exe', 'entry.type must be "exe" (Python script plugins are no longer supported)')
+    target = entry.get('program', '')
+    need(isinstance(target, str) and ENTRY.match(target) and '..' not in target and ':' not in target
+         and not target.startswith(('/', '\\')), 'entry.program must be a relative file inside the module')
+    need(target.lower().endswith('.exe'), 'entry.program must be an .exe file')
+    args = entry.get('args')
+    if args is not None:
+        need(isinstance(args, list) and len(args) <= 16 and all(isinstance(a, str) and len(a) <= 200 for a in args),
+             'entry.args must be a list of at most 16 strings (<= 200 chars each)')
+    perms = m.get('permissions')
+    if perms is None:
+        perms = []
+    need(isinstance(perms, list) and all(isinstance(p, str) and p in PERMISSIONS for p in perms),
+         f'permissions must be some of {sorted(PERMISSIONS)}')
+    if api == 2:
+        v3_used = sorted(p for p in set(perms) if p in V3_ONLY_PERMISSIONS)
+        need(not v3_used, f'permissions {v3_used} require "api": 3')
     for p in perms:
-        since = PERMISSION_SINCE.get(p, (0,))
-        need(low >= since, f'"{p}" needs "minNekodrop": "{".".join(map(str, since))}" or later')
+        since = PERMISSION_SINCE.get(p)
+        if since is not None:
+            need(low >= (since + (0,))[:4], f'"{p}" needs "minNekodrop": "{".".join(map(str, since))}" or later')
+    caps = m.get('capabilities')
+    if caps is not None:
+        need(api >= 3, '"capabilities" requires "api": 3')
+        need(isinstance(caps, list) and all(isinstance(c, str) and c in CAPABILITIES for c in caps),
+             f'capabilities must be some of {sorted(CAPABILITIES)}')
+    reqs = m.get('requires')
+    if reqs is not None:
+        need(isinstance(reqs, list) and all(isinstance(r, str) and ID.match(r) for r in reqs),
+             'requires must be a list of plugin ids')
     fw = m.get('firewall') or []
-    need(len(fw) <= 8, 'at most 8 firewall rules')
+    need(isinstance(fw, list) and len(fw) <= 8, 'at most 8 firewall rules')
     need(not fw or 'lan' in perms, 'firewall rules need the "lan" permission')
     for rule in fw:
         mt = re.match(r'^(tcp|udp):(\d{1,5})(?:-(\d{1,5}))?$', str(rule))
@@ -99,8 +151,17 @@ def check_manifest(m, folder_id=None):
         keys.add(s['key'])
         need(s.get('type') in SETTING_TYPES, f'setting {s["key"]}: unknown type')
         need(s.get('label'), f'setting {s["key"]}: label is missing')
+        if 'maxLength' in s and s['maxLength'] is not None:
+            ml = s['maxLength']
+            need(isinstance(ml, int) and not isinstance(ml, bool) and 1 <= ml <= 2000, f'setting {s["key"]}: maxLength must be 1-2000')
         if s['type'] == 'choice':
             need(isinstance(s.get('options'), list) and 1 <= len(s['options']) <= 20, f'setting {s["key"]}: 1-20 options')
+            vals = set()
+            for opt in s['options']:
+                need(isinstance(opt, dict) and isinstance(opt.get('value'), str) and 0 < len(opt['value'].strip()) <= 64
+                     and opt['value'].strip() not in vals and opt.get('label'),
+                     f'setting {s["key"]}: invalid choice option')
+                vals.add(opt['value'].strip())
     return m
 
 
@@ -112,14 +173,19 @@ def read_package(data):
         z = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile:
         raise Bad('not a zip / .nekoplugin')
-    names = z.namelist()
+    infos = z.infolist()
+    if len(infos) > MAX_PACKAGE_ENTRIES:
+        raise Bad(f'at most {MAX_PACKAGE_ENTRIES} entries in a package')
+    names = [i.filename for i in infos]
     for n in names:
         if n.startswith('/') or '..' in n.split('/') or ':' in n or '\\' in n:
             raise Bad(f'unsafe path in the package: {n}')
     if 'plugin.json' not in names:
         raise Bad('no plugin.json at the root of the package')
+    if z.getinfo('plugin.json').file_size > MAX_MANIFEST_JSON:
+        raise Bad('plugin.json is too large')
     m = check_manifest(json.loads(z.read('plugin.json').decode('utf-8')))
-    entry = m['entry'].get('script') or m['entry'].get('program')
+    entry = m['entry']['program']
     if entry.replace('\\', '/') not in names:
         raise Bad(f'the package has no {entry}')
     return m, z

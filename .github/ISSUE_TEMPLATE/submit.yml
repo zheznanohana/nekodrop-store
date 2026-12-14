@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Drop the `.nekoplugin.zip` file nekodrop showed you into the **Package** box, then submit. The store checks it and opens a pull request; the maintainer reviews it before it is listed.
-        把 nekodrop 显示的 `.nekoplugin.zip` 文件拖进 **Package** 框，然后提交。商店会自动检查并开一个 PR，维护者审核通过后才会上架。
+        Drop the `.nekoplugin.zip` file nekodrop showed you into the **Package** box, then submit. Modules must use manifest `"api": 2` or `3` with a native `.exe` entry (Python script modules are no longer supported since nekodrop v3.0.8). Please include a link to the source repository below so the maintainer can review it before listing.
+        把 nekodrop 显示的 `.nekoplugin.zip` 文件拖进 **Package** 框，然后提交。模块必须使用 `"api": 2` 或 `3` 及原生 `.exe` 入口（自 nekodrop v3.0.8 起不再支持 Python 脚本模块），并在下方提供源码仓库地址以便维护者审核后上架。
   - type: input
     id: id
     attributes:

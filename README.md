@@ -6,15 +6,19 @@ nekodrop 的官方模块商店，显示在 nekodrop 的「设置 → 商店」�
 
 ## Submitting a module / 提交模块
 
-1. **Source / 源码**: a pull request adding `plugins/<id>/` (the module folder, `plugin.json` at its root). / 提 PR，新增 `plugins/<id>/`。
-2. **Mapping / 映射**: keep the module in your own repository and add `mappings/<id>.json`: / 模块留在你自己的仓库，新增 `mappings/<id>.json`：
+> Since nekodrop **v3.0.8**, nekodrop no longer ships a Python runtime: modules must use a **native `.exe` entry** (`"entry": { "type": "exe", "program": "….exe" }`) and manifest `"api": 2` or `"api": 3`. Python script plugins are no longer accepted.
+>
+> 从 nekodrop **v3.0.8** 起不再内置 Python 运行环境：模块必须使用**原生 `.exe` 入口**（`"entry": { "type": "exe", "program": "….exe" }`）和 `"api": 2` 或 `3` 清单，不再接受 Python 脚本插件。
+
+1. **Mapping / 映射** *(recommended for compiled `.exe` modules / 推荐用于编译好的 `.exe` 模块)*: keep the module in your own repository (`plugin.json` at its root, `.nekoplugin` in a GitHub Release) and add `mappings/<id>.json`: / 模块留在你自己的仓库（根目录放 `plugin.json`，Release 里放 `.nekoplugin`），新增 `mappings/<id>.json`：
 
    ```json
    { "repo": "you/your-module", "tag": "v1.0.0", "asset": "com.you.module-1.0.0.nekoplugin", "sha256": "…" }
    ```
 
    Each new version is a new pull request. / 每个新版本再提一次 PR。
-3. **From the app / 从 App 上传**: nekodrop → Settings → Store → **Submit to the store…**. It opens the submission form here; drop the file in. A pull request is made from it automatically. / 「设置 → 商店 → 上传到商店…」会打开这里的提交表单，把文件拖进去，会自动生成 PR。
+2. **Package folder / 模块目录**: a pull request adding `plugins/<id>/` (the module folder with `plugin.json` and the `.exe` at its root; include a link to the source repository in the PR for review). / 提 PR，新增 `plugins/<id>/`（根目录放 `plugin.json` 和入口 `.exe`，并在 PR 里附上源码仓库地址以便审核）。
+3. **From the app / 从 App 上传**: nekodrop → Settings → Store → **Submit to the store…**. It checks and packs the module, opens the submission form here, and opens Explorer at the file to drop in. A pull request is made from it automatically. / 「设置 → 商店 → 上传到商店…」会自动检查并打包模块，打开这里的提交表单，把文件拖进去即可自动生成 PR。
 
 ## Submitting a theme / 提交主题
 
@@ -24,9 +28,9 @@ A pull request adding `themes/<id>/` with `<id>.nekotheme` (single JSON or ZIP p
 
 ## Review / 审核
 
-Before merging, the maintainer reads the module: what it runs, the permissions it asks for and why, and where it sends data. Modules must use manifest `"api": 2`, may not use `org.nekodrop.` ids, and must name a publisher. A theme may contain only `theme.json`, a sandboxed `styles.xaml`, images in `assets/` and fonts in `fonts/` — no scripts or programs; `author` is required and the id must not be a built-in one. `tools/store.py validate` runs on every pull request.
+Before merging, the maintainer reads the module: what it runs, the permissions it asks for and why, and where it sends data (include a link to your source code and build steps for compiled `.exe` binaries). Modules must use manifest `"api": 2` or `"api": 3` (`"api": 3` requires `"minNekodrop": "3.0.0"` or later and may also use `"kind": "integration"`, `capabilities`, and `service-state` / `send-urls` / `network-events`), must use `"entry": { "type": "exe", "program": "….exe" }` (Python script modules are rejected), may not use `org.nekodrop.` ids, and must name a publisher. A theme may contain only `theme.json`, a sandboxed `styles.xaml`, images in `assets/` and fonts in `fonts/` — no scripts or programs; `author` is required and the id must not be a built-in one. `tools/store.py validate` runs on every pull request.
 
-合并前维护者会看：它运行什么、申请了哪些权限和原因、数据发到哪里。模块必须是 `"api": 2`，不能用 `org.nekodrop.` 开头的 id，必须写发布者。主题只能包含 `theme.json`、受沙盒限制的 `styles.xaml`、`assets/` 里的图片和 `fonts/` 里的字体，不能带脚本或程序；必须写 `author`，id 不能和内置主题重名。每个 PR 都会自动跑 `tools/store.py validate`。
+合并前维护者会看：它运行什么、申请了哪些权限和原因、数据发到哪里（编译后的 `.exe` 请附上源码仓库和构建说明以便核对）。模块必须是 `"api": 2` 或 `"api": 3`（`"api": 3` 需设置 `"minNekodrop": "3.0.0"` 或更高，支持 `"kind": "integration"`、`capabilities` 以及 `service-state` / `send-urls` / `network-events`），必须使用原生 `.exe` 入口（`"entry": { "type": "exe", "program": "….exe" }`，拒绝 Python 脚本模块），不能用 `org.nekodrop.` 开头的 id，必须写发布者。主题只能包含 `theme.json`、受沙盒限制的 `styles.xaml`、`assets/` 里的图片和 `fonts/` 里的字体，不能带脚本或程序；必须写 `author`，id 不能和内置主题重名。每个 PR 都会自动跑 `tools/store.py validate`。
 
 ## How the list is trusted / 目录怎么保证可信
 
@@ -42,6 +46,6 @@ nekodrop 信任两把密钥：CI 用的（secret `STORE_SIGNING_KEY`）和一把
 
 ## Maintainer setup / 维护者设置
 
-- Secret `STORE_SIGNING_KEY`: the ECDSA P-256 private key (PEM) whose public key is in nekodrop's `StoreCatalog.cs`.
+- Secret `STORE_SIGNING_KEY`: the ECDSA P-256 private key (PEM) whose public key is in nekodrop's `ServiceProtocol` (`OFFICIAL_STORE_PUBLIC_KEYS` / `StoreCatalog.cs`).
 - Settings → Actions → General: allow GitHub Actions to create pull requests (for app submissions).
 - Labels: `submission`.
