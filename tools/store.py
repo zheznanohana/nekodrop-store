@@ -33,8 +33,8 @@ V2_KINDS = {'transport'}
 V3_KINDS = {'transport', 'integration'}
 PERMISSIONS = {'lan', 'send-files', 'receive-files', 'notify', 'open-url', 'clipboard', 'internet',
                'bluetooth', 'wifi', 'local-apps', 'clipboard-read', 'dialog',
-               'service-state', 'send-urls', 'network-events'}
-V3_ONLY_PERMISSIONS = {'service-state', 'send-urls', 'network-events'}
+               'service-state', 'send-urls', 'network-events', 'ui-bar', 'ui-menu'}
+V3_ONLY_PERMISSIONS = {'service-state', 'send-urls', 'network-events', 'ui-bar', 'ui-menu'}
 # The nekodrop each of these came with; older versions refuse a manifest that names them.
 PERMISSION_SINCE = {
     'bluetooth': (2, 8, 0),
@@ -45,6 +45,8 @@ PERMISSION_SINCE = {
     'service-state': (3, 0, 0),
     'send-urls': (3, 0, 0),
     'network-events': (3, 0, 0),
+    'ui-bar': (3, 2, 0),
+    'ui-menu': (3, 2, 0),
 }
 CAPABILITIES = {'send-urls', 'dynamic-network', 'radio-yield', 'qr-pairing', 'relay-eligible'}
 CATEGORIES = {'ui', 'protocol', 'account', 'integration', 'tool'}
