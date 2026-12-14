@@ -10,13 +10,13 @@
           "zh": "NAS / WebDAV / SFTP 快传"
         },
         "description": {
-          "en": "Quickly deliver files to NAS, WebDAV (Synology, fnOS, QNAP, OpenList, Nextcloud), and SFTP targets over HTTP(S)/SSH without SMB.",
-          "zh": "通过 WebDAV 与 SFTP（支持群晖、飞牛 fnOS、威联通、OpenList、Nextcloud 等）向 NAS 快速投递文件，无需依赖 SMB。"
+          "en": "Quickly deliver files to NAS, WebDAV (Synology, fnOS, QNAP, OpenList, Nextcloud), and SFTP targets over HTTP(S)/SSH without SMB, with main-panel bar & menu controls (requires NekoDrop 3.2.0+).",
+          "zh": "通过 WebDAV 与 SFTP（支持群晖、飞牛 fnOS、威联通、OpenList、Nextcloud 等）向 NAS 快速投递文件，无需依赖 SMB，支持主面板交互条与菜单入口（需要 NekoDrop 3.2.0 及以上）。"
         },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "kind": "integration",
         "category": "tool",
-        "minNekodrop": "3.0.0",
+        "minNekodrop": "3.2.0",
         "entry": {
           "type": "exe",
           "program": "nekodrop-nas-drop.exe"
@@ -27,7 +27,9 @@
           "internet",
           "notify",
           "dialog",
-          "network-events"
+          "network-events",
+          "ui-bar",
+          "ui-menu"
         ],
         "capabilities": [
           "dynamic-network"
@@ -287,9 +289,9 @@
           }
         ]
       },
-      "download": "https://github.com/zheznanohana/nekodrop-plugin-nas-drop/releases/download/v1.0.0/io.github.zheznanohana.nas-drop-1.0.0.nekoplugin",
-      "sha256": "a9c72991acb076f16053438e20959034521e84c8e34af22a318b24dd34f4d139",
-      "size": 3451147,
+      "download": "https://github.com/zheznanohana/nekodrop-plugin-nas-drop/releases/download/v1.1.0/io.github.zheznanohana.nas-drop-1.1.0.nekoplugin",
+      "sha256": "dd56cc3d2f37daa5f95e71fac37482aa8566a9b195501a69b41d4d64d027dd54",
+      "size": 3425203,
       "repo": "zheznanohana/nekodrop-plugin-nas-drop"
     },
     {
@@ -301,13 +303,13 @@
           "zh": "多平台消息与通知推送"
         },
         "description": {
-          "en": "Push files and URLs to Telegram, Bark, ntfy, Feishu/Lark, Discord, Slack, DingTalk, or custom webhooks.",
-          "zh": "将文件与网址推送到 Telegram、Bark、ntfy、飞书/Lark、Discord、Slack、钉钉或自定义 Webhook。"
+          "en": "Push files and URLs to Telegram, Bark, ntfy, Feishu/Lark, Discord, Slack, DingTalk, or custom webhooks, with main-panel bar & menu test controls (requires NekoDrop 3.2.0+).",
+          "zh": "将文件与网址推送到 Telegram、Bark、ntfy、飞书/Lark、Discord、Slack、钉钉或自定义 Webhook，支持主面板交互条与菜单快捷测试（需要 NekoDrop 3.2.0 及以上）。"
         },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "kind": "integration",
         "category": "integration",
-        "minNekodrop": "3.0.0",
+        "minNekodrop": "3.2.0",
         "entry": {
           "type": "exe",
           "program": "nekodrop-push.exe",
@@ -319,7 +321,9 @@
           "send-urls",
           "notify",
           "dialog",
-          "network-events"
+          "network-events",
+          "ui-bar",
+          "ui-menu"
         ],
         "capabilities": [
           "send-urls",
@@ -526,9 +530,9 @@
         "publisher": "zheznanohana",
         "homepage": "https://github.com/zheznanohana/nekodrop-plugin-push"
       },
-      "download": "https://github.com/zheznanohana/nekodrop-plugin-push/releases/download/v1.0.0/io.github.zheznanohana.push-1.0.0.nekoplugin",
-      "sha256": "bca425e6e2ec7cf25c04bd934e4d638df61b21bfcd70132bfa62dbc372c97cc7",
-      "size": 3222964,
+      "download": "https://github.com/zheznanohana/nekodrop-plugin-push/releases/download/v1.1.0/io.github.zheznanohana.push-1.1.0.nekoplugin",
+      "sha256": "4413b9a5a2c49f649b43e5883e85a10be03e1d188d7cbc67fe190598a006205c",
+      "size": 3199003,
       "repo": "zheznanohana/nekodrop-plugin-push"
     },
     {
@@ -542,15 +546,15 @@
           "ja": "Tailscale Taildrop"
         },
         "description": {
-          "en": "Send and receive files across your Tailnet via embedded Tailscale Taildrop without requiring the desktop Tailscale client.",
-          "zh": "通过内嵌 Tailscale Taildrop 在 Tailnet 设备间收发文件，无需安装桌面版 Tailscale 客户端。",
-          "zh-Hant": "透過內嵌 Tailscale Taildrop 在 Tailnet 裝置間傳送與接收檔案，無需安裝桌面版 Tailscale 用戶端。",
-          "ja": "デスクトップ版 Tailscale クライアントなしで、組み込み Tailscale Taildrop 経由で Tailnet デバイスとファイルを送受信します。"
+          "en": "Send and receive files across your Tailnet via embedded Tailscale Taildrop with main-panel bar & tray sign-in controls (requires NekoDrop 3.2.0+).",
+          "zh": "通过内嵌 Tailscale Taildrop 在 Tailnet 设备间收发文件，支持主面板交互条与托盘菜单一键登录（需要 NekoDrop 3.2.0 及以上）。",
+          "zh-Hant": "透過內嵌 Tailscale Taildrop 在 Tailnet 裝置間傳送與接收檔案，支援主面板操作列與系統匣登入（需要 NekoDrop 3.2.0 及以上）。",
+          "ja": "組み込み Tailscale Taildrop 経由で Tailnet デバイスと送受信します（NekoDrop 3.2.0 以降が必要）。"
         },
-        "version": "1.0.1",
+        "version": "1.1.0",
         "kind": "integration",
         "category": "integration",
-        "minNekodrop": "3.0.0",
+        "minNekodrop": "3.2.0",
         "entry": {
           "type": "exe",
           "program": "nekodrop-taildrop.exe"
@@ -562,7 +566,9 @@
           "notify",
           "dialog",
           "open-url",
-          "network-events"
+          "network-events",
+          "ui-bar",
+          "ui-menu"
         ],
         "capabilities": [
           "dynamic-network"
@@ -674,9 +680,9 @@
         "publisher": "zheznanohana",
         "homepage": "https://github.com/zheznanohana/nekodrop-plugin-taildrop"
       },
-      "download": "https://github.com/zheznanohana/nekodrop-plugin-taildrop/releases/download/v1.0.1/io.github.zheznanohana.taildrop-1.0.1.nekoplugin",
-      "sha256": "96bfa68903bab3eb0be4d15964669b29d9d0b5574263734a8e89097becfad57a",
-      "size": 9057982,
+      "download": "https://github.com/zheznanohana/nekodrop-plugin-taildrop/releases/download/v1.1.0/io.github.zheznanohana.taildrop-1.1.0.nekoplugin",
+      "sha256": "754fa17b9cbcf0376192f6a303578c5f19a1d3c69227aa69e561de96aab8497e",
+      "size": 9063212,
       "repo": "zheznanohana/nekodrop-plugin-taildrop"
     }
   ],
