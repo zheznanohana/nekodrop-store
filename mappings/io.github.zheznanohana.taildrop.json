@@ -1,6 +1,6 @@
 {
   "repo": "zheznanohana/nekodrop-plugin-taildrop",
-  "tag": "v1.0.0",
-  "asset": "io.github.zheznanohana.taildrop-1.0.0.nekoplugin",
-  "sha256": "846f7084450ac16dde314783aaab637debc2a47b43f7bca79e61ac669f4148aa"
+  "tag": "v1.0.1",
+  "asset": "io.github.zheznanohana.taildrop-1.0.1.nekoplugin",
+  "sha256": "96bfa68903bab3eb0be4d15964669b29d9d0b5574263734a8e89097becfad57a"
 }
