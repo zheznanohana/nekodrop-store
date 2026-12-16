@@ -56,7 +56,7 @@ MAX_PACKAGE_ENTRIES = 20000
 MAX_MANIFEST_JSON = 64 * 1024
 
 # Themes (nekodrop's app/client/Theme.cs): a .nekotheme is one JSON file or a ZIP
-# with theme.json, an optional sandboxed styles.xaml, images in assets/ and fonts
+# with theme.json, optional sandboxed styles.xaml or v3 styles.css, images in assets/ and fonts
 # in fonts/. The store is stricter than the app: nothing else may be inside.
 THEME_ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,47}$')
 THEME_RESERVED = {'system', 'auto', 'colourful', 'blue', 'indigo', 'teal', 'rose', 'ink', 'comic', 'macos', 'default', 'custom'}
@@ -274,7 +274,18 @@ def check_theme_manifest(m, folder_id):
         if not cond:
             raise Bad(why)
     need(isinstance(m, dict), 'theme.json must be an object')
-    need(m.get('schemaVersion') in (1, 2), 'schemaVersion must be 1 or 2')
+    schema = m.get('schemaVersion')
+    need(type(schema) is int and schema in (1, 2, 3), 'schemaVersion must be 1, 2 or 3')
+    if schema == 3:
+        need(isinstance(m.get('version'), str) and m['version'].strip() == m['version'] and m['version'],
+             'schema 3 requires a nonempty version without surrounding whitespace')
+        need(m.get('base', 'fluent') in ('fluent', 'framed'), 'invalid theme base')
+        need(m.get('mode', 'auto') in ('auto', 'light', 'dark'), 'invalid theme mode')
+        for palette in (m, m.get('light'), m.get('dark')):
+            if isinstance(palette, dict) and isinstance(palette.get('colors'), dict):
+                for color in palette['colors'].values():
+                    if isinstance(color, str):
+                        check_css_value(color.strip(), set())
     tid = m.get('id', '')
     need(isinstance(tid, str) and THEME_ID.match(tid), f'theme id "{tid}" must be 1-48 of a-z 0-9 _ -')
     need(tid not in THEME_RESERVED, f'"{tid}" is a built-in theme id')
@@ -286,6 +297,72 @@ def check_theme_manifest(m, folder_id):
     need(isinstance(m.get('author', ''), str) and m.get('author', '').strip(), 'author is missing (the store shows who made it)')
     need(isinstance(m.get('version', ''), str), 'version must be text')
     return tid, name.strip(), m['author'].strip(), m.get('version', '').strip()
+
+
+# Mirror the restricted stylesheet dialect in NekoDrop's packs_shared.rs.
+# CSS is optional. Native GPUI uses the palette and geometry from theme.json.
+CSS_PART = re.compile(r'\.nd-[a-zA-Z0-9-]+(?::(?:hover|focus|focus-visible|active|disabled|checked))*')
+CSS_PROPS = set(('color background background-color background-image border border-color '
+                 'border-width border-radius border-style box-shadow text-shadow font-size '
+                 'font-weight letter-spacing padding gap outline-color fill stroke stroke-width').split())
+CSS_FUNCS = set('rgb rgba hsl hsla linear-gradient radial-gradient var calc min max clamp'.split())
+
+
+def check_css_value(value, images):
+    if value.startswith('url(') and value.endswith(')'):
+        uri = value[4:-1].strip().strip("'").strip('"')
+        if not uri.startswith('nd-theme://') or uri.removeprefix("nd-theme://") not in images:
+            raise Bad('styles.css: expected a packaged nd-theme:// image')
+        return
+    if not re.fullmatch(r'[A-Za-z0-9 #.,%()+-]{1,512}', value):
+        raise Bad('styles.css: unsupported value')
+    depth = 0
+    for i, c in enumerate(value):
+        if c == '(':
+            name = re.search(r'[a-zA-Z-]*$', value[:i]).group()
+            if name not in CSS_FUNCS or (name == 'var' and not value[i+1:].lstrip().startswith('--nd-')):
+                raise Bad('styles.css: unsupported function or variable')
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth < 0:
+                raise Bad('styles.css: unexpected closing parenthesis')
+    if depth:
+        raise Bad('styles.css: unbalanced parentheses')
+
+
+def check_theme_css(data, images):
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError:
+        raise Bad('styles.css must be UTF-8')
+    chunks = []
+    start = 0
+    while (comment := text.find('/*', start)) != -1:
+        chunks.append(text[start:comment])
+        end = text.find('*/', comment + 2)
+        if end == -1:
+            raise Bad('styles.css: unterminated comment')
+        start = end + 2
+    chunks.append(text[start:])
+    text = ' '.join(chunks).strip()
+    if not text:
+        return
+    if not text.endswith('}'):
+        raise Bad('styles.css: unterminated rule')
+    for rule in text[:-1].split('}'):
+        selectors, sep, body = rule.strip().partition('{')
+        if not sep:
+            raise Bad('styles.css: missing rule body')
+        for selector in selectors.split(','):
+            if not selector.strip() or len(selector.encode()) > 240 or not all(
+                    CSS_PART.fullmatch(part) for part in selector.split()):
+                raise Bad('styles.css: unapproved selector')
+        for decl in filter(None, map(str.strip, body.split(';'))):
+            key, sep, value = decl.partition(':')
+            if not sep or key.strip() not in CSS_PROPS:
+                raise Bad('styles.css: unsupported property')
+            check_css_value(value.strip(), images)
 
 
 def read_theme(data, folder_id):
@@ -307,10 +384,14 @@ def read_theme(data, folder_id):
     if len(infos) > MAX_THEME_ENTRIES:
         raise Bad(f'at most {MAX_THEME_ENTRIES} files in a theme pack')
     total = 0
-    manifest = None
+    manifest = css = None
+    seen, images = set(), set()
     for info in infos:
         n = info.filename
-        if n.startswith('/') or '..' in n.split('/') or ':' in n or '\\' in n:
+        if n.lower() in seen:
+            raise Bad(f'duplicate theme entry: {n}')
+        seen.add(n.lower())
+        if n.startswith('/') or {'.', '..'}.intersection(n.split('/')) or ':' in n or '\\' in n:
             raise Bad(f'unsafe path in the theme: {n}')
         if n.endswith('/'):
             continue
@@ -324,6 +405,10 @@ def read_theme(data, folder_id):
             if info.file_size > MAX_THEME_JSON:
                 raise Bad('theme.json is larger than 256 KB')
             manifest = json.loads(z.read(n).decode('utf-8-sig'))
+        elif n == 'styles.css':
+            if info.file_size > MAX_THEME_JSON:
+                raise Bad('styles.css is larger than 256 KB')
+            css = z.read(info)
         elif n == 'styles.xaml':
             if info.file_size > MAX_THEME_XAML:
                 raise Bad('styles.xaml is larger than 256 KB')
@@ -331,14 +416,19 @@ def read_theme(data, folder_id):
             if bad:
                 raise Bad(f'styles.xaml contains "{bad.group(0)}", which a theme may not use')
         elif n.startswith('assets/') and ext in THEME_IMAGES:
-            pass
+            images.add(n)
         elif n.startswith('fonts/') and n.count('/') == 1 and ext in THEME_FONTS:
             pass
         else:
-            raise Bad(f'{n}: a theme may contain only theme.json, styles.xaml, images in assets/ and .ttf/.otf in fonts/')
+            raise Bad(f'{n}: a theme may contain only theme.json, styles.xaml, styles.css (v3), images in assets/ and .ttf/.otf in fonts/')
     if manifest is None:
         raise Bad('the theme pack has no theme.json at its root')
-    return check_theme_manifest(manifest, folder_id)
+    entry = check_theme_manifest(manifest, folder_id)
+    if css is not None:
+        if manifest['schemaVersion'] != 3:
+            raise Bad('styles.css requires schemaVersion 3')
+        check_theme_css(css, images)
+    return entry
 
 
 def themes():
