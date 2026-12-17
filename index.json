@@ -687,19 +687,5 @@
     }
   ],
   "themes": [],
-  "experiments": [
-    {
-      "id": "ax210-throughput",
-      "version": "1.0.0",
-      "name": "AX210 · HE80 + BA",
-      "author": "nekodrop",
-      "hardware": [
-        "PCI\\VEN_8086&DEV_2725"
-      ],
-      "type": "experiment",
-      "size": 677,
-      "sha256": "7beac45406628a9e3365ca5fcfe16136bb837815ab2794f22ab0c804a69611c1",
-      "download": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/2126fe3a71cbbda57a6d0a8aa298d5cfefce2ec5/experiments/ax210-throughput/ax210-throughput.nekoexp"
-    }
-  ]
+  "experiments": []
 }
