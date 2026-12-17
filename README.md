@@ -32,7 +32,7 @@ The store accepts integer `schemaVersion` 1, 2 and 3. For v3, set an explicit st
 
 ## Adapter experiments / 网卡实验包
 
-**nekodrop v3.4.1 Preview** · [AX210 示例](experiments/ax210-throughput/ax210-throughput.nekoexp) · [JSON Schema](tools/nekoexp.schema.json) · [开发说明](https://github.com/zheznanohana/nekodrop/wiki/Experiments)
+**nekodrop v3.4.1 Preview** · [JSON Schema](tools/nekoexp.schema.json) · [开发说明](https://github.com/zheznanohana/nekodrop/wiki/Experiments)
 
 1. 新增 `experiments/<id>/<id>.nekoexp`，UTF-8 JSON，最大 32 KiB。目录名与包 ID 一致，使用小写字母、数字、短横线或下划线，以字母或数字开头。用点分版本号，如 `1.0.0`。
 2. `hardware` 列出适用的 PCI 或 USB 硬件 ID。每个 `features` 项写明名称、说明、开启和关闭的动作。两个动作使用同一组键，按设备能力组合网卡选项、信道、缓冲区和通道数。

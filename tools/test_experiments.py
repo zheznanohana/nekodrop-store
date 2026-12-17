@@ -11,14 +11,29 @@ import store
 
 class Experiments(unittest.TestCase):
     def setUp(self):
-        self.eid = 'ax210-throughput'
-        self.raw = (store.ROOT / 'experiments' / self.eid / f'{self.eid}.nekoexp').read_bytes()
-        self.pack = json.loads(self.raw)
+        self.eid = 'test-only'
+        self.pack = {
+            'schema': 'nekoexp/1', 'id': self.eid, 'version': '1.0.0',
+            'author': 'Test', 'name': 'Fixture', 'hardware': [r'USB\VID_FFFF&PID_FFFF'],
+            'features': [{'id': 'test', 'name': 'Test', 'hint': 'Test',
+                          'on': {'pinChannel': 6}, 'off': {'pinChannel': 0}}],
+        }
+        self.raw = json.dumps(self.pack).encode()
+
+    def test_empty_catalog(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(store, 'ROOT', Path(d)):
+            self.assertEqual(store.experiment_entries(), [])
+            (Path(d) / 'experiments').mkdir()
+            self.assertEqual(store.experiment_entries(), [])
 
     def test_index(self):
-        entry = next(e for e in store.experiment_entries() if e['id'] == self.eid)
+        with tempfile.TemporaryDirectory() as d, patch.object(store, 'ROOT', Path(d)):
+            folder = Path(d) / 'experiments' / self.eid
+            folder.mkdir(parents=True)
+            (folder / f'{self.eid}.nekoexp').write_bytes(self.raw)
+            entry, = store.experiment_entries()
         self.assertEqual(entry['sha256'], hashlib.sha256(self.raw).hexdigest())
-        self.assertTrue(entry['download'].endswith('/experiments/ax210-throughput/ax210-throughput.nekoexp'))
+        self.assertTrue(entry['download'].endswith(f'/experiments/{self.eid}/{self.eid}.nekoexp'))
         self.assertEqual(entry['hardware'], self.pack['hardware'])
         self.assertEqual(entry['size'], len(self.raw))
 
