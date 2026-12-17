@@ -1,3 +1,4 @@
 index.json -text
 index.json.sig -text
 *.nekoplugin binary
+*.nekoexp text eol=lf

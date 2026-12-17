@@ -30,6 +30,18 @@ The store accepts integer `schemaVersion` 1, 2 and 3. For v3, set an explicit st
 
 商店接受整数 `schemaVersion` 1、2、3。v3 请明确填写字符串 `version`（如 `"1.0.0"`）。ZIP 根目录可选 `styles.css`（UTF-8，最多 256 KiB），选择器限定在 `.nd-*`，图片只能引用包内 `nd-theme://assets/…`。GPUI 读取 JSON 配色和几何参数，不直接渲染 CSS 或 XAML。启用主题模块、从在线商店安装后，主题才会进入常规设置中的选择区。兼顾旧版 WPF 时建议使用 v1/v2。
 
+## Adapter experiments / 网卡实验包
+
+**nekodrop v3.4.1 Preview** · [AX210 示例](experiments/ax210-throughput/ax210-throughput.nekoexp) · [JSON Schema](tools/nekoexp.schema.json) · [开发说明](https://github.com/zheznanohana/nekodrop/wiki/Experiments)
+
+1. 新增 `experiments/<id>/<id>.nekoexp`，UTF-8 JSON，最大 32 KiB。目录名与包 ID 一致，使用小写字母、数字、短横线或下划线，以字母或数字开头。用点分版本号，如 `1.0.0`。
+2. `hardware` 列出适用的 PCI 或 USB 硬件 ID。每个 `features` 项写明名称、说明、开启和关闭的动作。两个动作使用同一组键，按设备能力组合网卡选项、信道、缓冲区和通道数。
+3. 在 **商店 → 从文件安装** 本地试用，到 **网卡与高级 → 实验性功能** 验证开关与还原。运行 `python tools/store.py validate` 并提交 PR，附网卡型号、测试条件、前后结果及恢复步骤。
+
+合并后，发布工作流将下载地址、字节数、硬件 ID 和 SHA-256 写入签名索引的 `experiments` 数组。更新时修改版本号并再次提交 PR。
+
+Submit a pull request adding `experiments/<id>/<id>.nekoexp` (UTF-8 JSON, 32 KiB maximum). Match the folder ID and use a dotted version. List exact PCI or USB hardware IDs and define paired on/off actions for each feature. Test both states using **Store → Install from file** and **Card & advanced → Experimental**. Include the hardware, test conditions, before/after results and restore steps. Run `python tools/store.py validate`. Publication adds the hardware IDs, SHA-256, size and download URL to the signed index.
+
 ## Review / 审核
 
 Before merging, the maintainer reads the module: what it runs, the permissions it asks for and why, and where it sends data (include a link to your source code and build steps for compiled `.exe` binaries). Modules must use manifest `"api": 2` or `"api": 3` (`"api": 3` requires `"minNekodrop": "3.0.0"` or later and may also use `"kind": "integration"`, `capabilities`, and `service-state` / `send-urls` / `network-events`), must use `"entry": { "type": "exe", "program": "….exe" }` (Python script modules are rejected), may not use `org.nekodrop.` ids, and must name a publisher. A theme may contain only `theme.json`, a sandboxed `styles.xaml`, restricted `styles.css` (v3 only), images in `assets/` and fonts in `fonts/` — no scripts or programs; `author` is required and the id must not be a built-in one. `tools/store.py validate` runs on every pull request.

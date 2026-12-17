@@ -1,7 +1,7 @@
 """nekodrop-store tools (Python 3.11+, standard library only).
 
-    python tools/store.py validate            check plugins/, mappings/ and themes/ (pull requests)
-    python tools/store.py build <out>         pack plugins/, fetch mappings/, list themes/, write <out>/index.json
+    python tools/store.py validate            check plugins/, mappings/, themes/ and experiments/ (pull requests)
+    python tools/store.py build <out>         pack plugins/, fetch mappings/, list themes/ and experiments/, write <out>/index.json
     python tools/store.py submission <dir>    turn an app submission (issue) into plugins/<id>/
 
 The rules follow nekodrop's own checks (app/NekoDrop.Core/Modules/Plugins.cs
@@ -463,6 +463,111 @@ def theme_entry(tid, folder):
     return entry
 
 
+EXPERIMENT_SCHEMA = json.loads((ROOT / 'tools/nekoexp.schema.json').read_text(encoding='utf-8'))
+MAX_EXPERIMENT = 32 * 1024
+
+
+def unique_object(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise Bad(f'duplicate JSON key: {key!r}')
+        result[key] = value
+    return result
+
+
+def check_experiment_fields(node, schema):
+    if not isinstance(node, dict) or set(node) != set(schema['required']):
+        raise Bad("expected exactly: " + ', '.join(schema['required']))
+    for key, rule in schema['properties'].items():
+        if rule.get('type') != 'string':
+            continue
+        text = node[key]
+        if (not isinstance(text, str) or not text.strip()
+                or len(text) > rule.get('maxLength', 48)
+                or re.search(r'[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ud800-\udfff]', text)
+                or ('pattern' in rule and not re.fullmatch(rule['pattern'], text))):
+            raise Bad(f'invalid experiment {key}')
+
+
+def check_binding(key, value):
+    rule = EXPERIMENT_SCHEMA['$defs']['bindings']['properties'].get(key)
+    if rule is not None:
+        if rule.get('type') == 'boolean' and type(value) is bool:
+            return
+        if type(value) is int:
+            if 'enum' in rule and value in rule['enum']:
+                return
+            if rule.get('type') == 'integer' and rule['minimum'] <= value <= rule['maximum']:
+                return
+    raise Bad(f'unknown or invalid action: {key!r}')
+
+
+def read_experiment(data, eid):
+    if not 0 < len(data) <= MAX_EXPERIMENT:
+        raise Bad('expected 1–32768 bytes')
+    try:
+        pack = json.loads(data.decode('utf-8'), object_pairs_hook=unique_object)
+    except (ValueError, RecursionError) as exc:
+        raise Bad('invalid UTF-8 JSON') from exc
+    check_experiment_fields(pack, EXPERIMENT_SCHEMA)
+    if pack['schema'] != 'nekoexp/1' or pack['id'] != eid or not VERSION.fullmatch(pack['version']):
+        raise Bad('expected nekoexp/1, matching directory id and a dotted version')
+    ids, features = pack['hardware'], pack['features']
+    pattern = EXPERIMENT_SCHEMA['properties']['hardware']['items']['pattern']
+    if (not isinstance(ids, list) or not 1 <= len(ids) <= 64
+            or not all(isinstance(h, str) and re.fullmatch(pattern, h) for h in ids)
+            or len(set(ids)) != len(ids)):
+        raise Bad('expected 1–64 distinct PCI or USB hardware ids')
+    if not isinstance(features, list) or not 1 <= len(features) <= 16:
+        raise Bad('expected 1–16 features')
+    seen = set()
+    for feature in features:
+        check_experiment_fields(feature, EXPERIMENT_SCHEMA['properties']['features']['items'])
+        if feature['id'] in seen:
+            raise Bad('duplicate feature id')
+        seen.add(feature['id'])
+        on, off = feature['on'], feature['off']
+        if not isinstance(on, dict) or not on or not isinstance(off, dict) or on.keys() != off.keys():
+            raise Bad('on and off must address the same nonempty set of fields')
+        for key, value in on.items():
+            check_binding(key, value)
+            check_binding(key, off[key])
+            if value == off[key]:
+                raise Bad(f'on and off are identical for {key!r}')
+    return pack
+
+
+def experiment_entries():
+    root = ROOT / 'experiments'
+    if not root.exists():
+        return []
+    entries = []
+    for folder in sorted(root.iterdir()):
+        eid = folder.name
+        if folder.is_symlink() or not folder.is_dir() or not THEME_ID.fullmatch(eid):
+            raise Bad(f'invalid experiment directory {eid!r}')
+        package = folder / f'{eid}.nekoexp'
+        for item in folder.iterdir():
+            if item.is_symlink() or not item.is_file() or item.name not in {package.name, 'README.md'}:
+                raise Bad(f'unexpected file in experiments/{eid}: {item.name!r}')
+        if not package.is_file() or package.stat().st_size > MAX_EXPERIMENT:
+            raise Bad(f'expected experiments/{eid}/{package.name} (at most 32 KiB)')
+        data = package.read_bytes()
+        try:
+            p = read_experiment(data, eid)
+        except Bad as exc:
+            raise Bad(f'{eid}: {exc}') from exc
+        ref = os.environ.get('GITHUB_SHA', 'main')
+        entry = {k: p[k] for k in ('id', 'version', 'name', 'author', 'hardware')}
+        entry.update(type='experiment', size=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                     download=f'https://raw.githubusercontent.com/{REPO}/{ref}/experiments/{eid}/{package.name}')
+        entries.append(entry)
+    if len(entries) > 128:
+        raise Bad('at most 128 experiment packs per catalog')
+    return entries
+
+
 def cmd_validate():
     problems = []
     for mid, kind, path in sources():
@@ -477,6 +582,11 @@ def cmd_validate():
             print(f'ok  {tid} (theme)')
         except (Bad, ValueError, OSError) as e:
             problems.append(f'theme {tid}: {e}')
+    try:
+        for entry in experiment_entries():
+            print(f"ok  {entry['id']} (experiment)")
+    except (Bad, OSError) as e:
+        problems.append(f'experiments: {e}')
     for p in problems:
         print('FAIL ' + p)
     return 1 if problems else 0
@@ -492,9 +602,10 @@ def cmd_build(out):
             (out / entry['file']).write_bytes(data)
         plugins.append(entry)
     listed = [theme_entry(tid, folder) for tid, folder in themes()]
-    index = {'format': 1, 'plugins': plugins, 'themes': listed}
+    experiments = experiment_entries()
+    index = {'format': 1, 'plugins': plugins, 'themes': listed, 'experiments': experiments}
     (out / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'{len(plugins)} modules, {len(listed)} themes')
+    print(f'{len(plugins)} modules, {len(listed)} themes, {len(experiments)} experiments')
     return 0
 
 
