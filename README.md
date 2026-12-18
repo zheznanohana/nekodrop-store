@@ -1,5 +1,7 @@
 # nekodrop-store
 
+[插件应用开发文档 / Native app guide](DEVELOPERS.md) · [Rust 示例 / Checklist](examples/checklist)
+
 The official module store of [nekodrop](https://github.com/zheznanohana/nekodrop). nekodrop shows it in **Settings → Store**; every module here was reviewed by the maintainer before it was listed. How to write a module: [MODULE-GUIDE.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/MODULE-GUIDE.md).
 
 nekodrop 的官方模块商店，显示在 nekodrop 的「设置 → 商店」里。这里的每个模块都经过维护者审核才上架。怎么写模块见 [MODULE-GUIDE.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/MODULE-GUIDE.md)。
