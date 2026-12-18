@@ -1,0 +1,25 @@
+{
+  "api": 3,
+  "id": "org.example.checklist",
+  "publisher": "example",
+  "kind": "integration",
+  "category": "tool",
+  "version": "1.0.0",
+  "minNekodrop": "3.4.4",
+  "name": {
+    "zh": "清单",
+    "zh-CN": "清单",
+    "en": "Checklist"
+  },
+  "description": {
+    "zh": "在本机记录待办与进度",
+    "en": "Keep track of local tasks."
+  },
+  "permissions": [
+    "ui-bar"
+  ],
+  "entry": {
+    "type": "exe",
+    "program": "checklist.exe"
+  }
+}
