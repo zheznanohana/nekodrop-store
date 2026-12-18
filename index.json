@@ -542,7 +542,7 @@
         "kind": "integration",
         "category": "tool",
         "publisher": "zheznanohana",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "minNekodrop": "3.4.4",
         "name": {
           "zh-CN": "竞速",
@@ -578,9 +578,9 @@
           "program": "nekodrop-race.exe"
         }
       },
-      "download": "https://github.com/zheznanohana/nekodrop-plugin-race/releases/download/v1.0.4/io.github.zheznanohana.race-1.0.4.nekoplugin",
-      "sha256": "14accef2b78783a73ca4fab863cb10f896c7b6a71b5b7e4fcd6be6b589ae55ad",
-      "size": 1399484,
+      "download": "https://github.com/zheznanohana/nekodrop-plugin-race/releases/download/v1.0.5/io.github.zheznanohana.race-1.0.5.nekoplugin",
+      "sha256": "ba2ae509d5ebfd2a8031cf0f5b516564651ccef6c88092b327a286c944e89373",
+      "size": 1406091,
       "repo": "zheznanohana/nekodrop-plugin-race"
     },
     {
