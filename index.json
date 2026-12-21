@@ -4,41 +4,6 @@
     {
       "manifest": {
         "api": 3,
-        "kind": "integration",
-        "category": "tool",
-        "id": "com.studiozhe.nekolink",
-        "version": "0.1.0",
-        "publisher": "zheznanohana",
-        "minNekodrop": "3.5.8",
-        "name": {
-          "zh": "NekoLink · iPhone 通知",
-          "en": "NekoLink · iPhone notifications"
-        },
-        "description": {
-          "zh": "实验版 · 通过 LightBlue 和蓝牙将 iPhone 通知显示在 Windows。仅本地处理，默认隐藏内容，需配对授权。",
-          "en": "Experimental local iPhone notifications via BLE. Requires LightBlue and pairing. Previews off by default."
-        },
-        "capabilities": [
-          "radio-yield"
-        ],
-        "permissions": [
-          "bluetooth",
-          "ui-bar",
-          "notify"
-        ],
-        "entry": {
-          "type": "exe",
-          "program": "nekolink.exe"
-        }
-      },
-      "download": "https://github.com/zheznanohana/nekolink/releases/download/plugin-v0.1.0/com.studiozhe.nekolink-0.1.0.nekoplugin",
-      "sha256": "13c3d497fdade45fd64f3e83a8a902ca2686ea4497f1e970cc740dc10a3becf8",
-      "size": 186078,
-      "repo": "zheznanohana/nekolink"
-    },
-    {
-      "manifest": {
-        "api": 3,
         "id": "io.github.zheznanohana.nas-drop",
         "name": {
           "en": "NAS / WebDAV / SFTP",
