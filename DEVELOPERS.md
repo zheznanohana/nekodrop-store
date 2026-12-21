@@ -88,3 +88,7 @@ Move-Item checklist.zip checklist.nekoplugin -Force
 - 点击无反应：确认区分 source=page，事件的 route 与显示页面一致，回写了新页。耗时任务在后台做，不阻塞输入循环。
 - 发布前测试浅色和深色、长文字、空数据、重复点击、卸载重装和权限撤销。导出或上传要有明确选择，错误后保留本地数据。
 - 为自己的仓库建立 Release，上传版本化 .nekoplugin，通过 `Get-FileHash -Algorithm SHA256` 取得包摘要。按 [商店提交流程](README.md) 创建 mappings/&lt;id&gt;.json，填 repo、tag、asset、sha256，附源码和测试步骤。更新版本新建 PR，勿手改签名索引。
+
+### iPhone 通知访问（3.5.9 预览版起）
+
+需要 API 3、minNekodrop 3.5.9 及独立声明的 bluetooth 和 ancs 权限。用户应在商店中按插件版本确认，并在 iPhone 上允许共享通知。不得把通知内容写入诊断日志。详见 [插件 SDK](https://github.com/zheznanohana/nekodrop/blob/main/sdk/README.md)。

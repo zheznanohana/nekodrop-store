@@ -32,12 +32,13 @@ MAX_STORE_API = 3
 V2_KINDS = {'transport'}
 V3_KINDS = {'transport', 'integration'}
 PERMISSIONS = {'lan', 'send-files', 'receive-files', 'notify', 'open-url', 'clipboard', 'internet',
-               'bluetooth', 'wifi', 'local-apps', 'clipboard-read', 'dialog',
+               'bluetooth', 'ancs', 'wifi', 'local-apps', 'clipboard-read', 'dialog',
                'service-state', 'send-urls', 'network-events', 'ui-bar', 'ui-menu'}
-V3_ONLY_PERMISSIONS = {'service-state', 'send-urls', 'network-events', 'ui-bar', 'ui-menu'}
+V3_ONLY_PERMISSIONS = {'ancs', 'service-state', 'send-urls', 'network-events', 'ui-bar', 'ui-menu'}
 # The nekodrop each of these came with; older versions refuse a manifest that names them.
 PERMISSION_SINCE = {
     'bluetooth': (2, 8, 0),
+    'ancs': (3, 5, 9),
     'wifi': (2, 8, 0),
     'local-apps': (2, 8, 0),
     'clipboard-read': (2, 8, 0),
@@ -126,6 +127,7 @@ def check_manifest(m, folder_id=None):
     if api == 2:
         v3_used = sorted(p for p in set(perms) if p in V3_ONLY_PERMISSIONS)
         need(not v3_used, f'permissions {v3_used} require "api": 3')
+    need('ancs' not in perms or 'bluetooth' in perms, 'ancs requires bluetooth')
     for p in perms:
         since = PERMISSION_SINCE.get(p)
         if since is not None:
