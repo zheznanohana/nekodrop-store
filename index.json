@@ -776,6 +776,17 @@
   "themes": [
     {
       "type": "theme",
+      "id": "off-axis",
+      "name": "Off Axis · Suprematism",
+      "author": "zheznanohana",
+      "version": "1.0.0",
+      "download": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/off-axis/off-axis.nekotheme",
+      "sha256": "fca491050256797cf977ca855410d087ebd6dc6dc64b0fdff2dccea4a3146f6e",
+      "size": 45038,
+      "preview": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/off-axis/preview.png"
+    },
+    {
+      "type": "theme",
       "id": "pixel-pop",
       "name": "Pixel Pop",
       "author": "zheznanohana",
