@@ -776,6 +776,17 @@
   "themes": [
     {
       "type": "theme",
+      "id": "kit",
+      "name": "kit",
+      "author": "kit",
+      "version": "1.0.0",
+      "download": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/kit/kit.nekotheme",
+      "sha256": "55822ae9224dd3b4ceed133873479c186159cf7e01ed1780413255ad6e414231",
+      "size": 28084,
+      "preview": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/kit/preview.png"
+    },
+    {
+      "type": "theme",
       "id": "off-axis",
       "name": "Off Axis · Suprematism",
       "author": "zheznanohana",
