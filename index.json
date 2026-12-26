@@ -795,6 +795,17 @@
       "sha256": "8165253f8282ae8e5cd4621b1ed90f4668698ae25f56974e3553ca26b63e62f9",
       "size": 62746,
       "preview": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/pixel-pop/preview.png"
+    },
+    {
+      "type": "theme",
+      "id": "starlit-botany",
+      "name": "Starlit Botany",
+      "author": "zheznanohana",
+      "version": "1.0.0",
+      "download": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/starlit-botany/starlit-botany.nekotheme",
+      "sha256": "b1fc99f368f54ab5b4cfe15e99bcf6a459c22c522d2381ee707278ba15401f8e",
+      "size": 44544,
+      "preview": "https://raw.githubusercontent.com/zheznanohana/nekodrop-store/main/themes/starlit-botany/preview.png"
     }
   ],
   "experiments": []
