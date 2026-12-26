@@ -1,0 +1,1976 @@
+{
+ "schemaVersion": 3,
+ "id": "pixel-pop",
+ "order": 80,
+ "kind": "theme",
+ "name": {
+  "zh": "像素多巴胺",
+  "en": "Pixel Pop"
+ },
+ "description": {
+  "zh": "像素小猫、贴纸图标和糖果色：浅色是晴天甜品店，深色是霓虹街机厅",
+  "en": "A pixel kitten, sticker icons and candy colours: a sunny sweet shop by day, a neon arcade by night"
+ },
+ "author": "zheznanohana",
+ "version": "3.0.0",
+ "base": "framed",
+ "mode": "auto",
+ "skinStep": true,
+ "framedCards": true,
+ "shadowScale": 0.0,
+ "chrome": {
+  "backdrop": "solid",
+  "corners": "square"
+ },
+ "accent": {
+  "light": "#2A3BE0",
+  "dark": "#FF6BB5",
+  "lightOn": "#FFFFFF",
+  "darkOn": "#24103F"
+ },
+ "swatch": {
+  "type": "bands",
+  "stops": [
+   {
+    "color": "#FFD91A",
+    "end": 0.5
+   },
+   {
+    "color": "#FF3D94",
+    "end": 1.0
+   }
+  ]
+ },
+ "geometry": {
+  "cardRadius": 0,
+  "buttonRadius": 0,
+  "dialogRadius": 0,
+  "popupRadius": 0,
+  "inputRadius": 0,
+  "segmentRadius": 0,
+  "menuItemRadius": 0
+ },
+ "metrics": {
+  "skinCardBorder": "2,2,4,4"
+ },
+ "light": {
+  "colors": {
+   "Window": "#FFE866",
+   "MicaSolid": "#FFE866",
+   "Card": "#FFFFFF",
+   "CardHover": "#B4F7E3",
+   "DialogSurface": "#FFFFFF",
+   "RadarBg": "#FFC8E8",
+   "AccentSubtle": "#CDE9FF",
+   "Text": "#24103F",
+   "Text2": "#4F3A72",
+   "Text3": "#5F4D80",
+   "Border": "#5B3F8F",
+   "BorderStrong": "#24103F",
+   "Frame": "#24103F",
+   "BubbleFrame": "#24103F",
+   "Success": "#006043",
+   "SuccessBg": "#B9FFDD",
+   "Sending": "#2A3BE0",
+   "Asking": "#963A00",
+   "Declined": "#5F4D80",
+   "Failed": "#B80F27",
+   "Error": "#B80F27",
+   "FloatPillBg": "#FFE866",
+   "FloatCardBg": "#FFE866",
+   "Highlight": "#FFF7CF"
+  },
+  "radar": {
+   "color": "#FF5BA8",
+   "fill": "#FFFFFF",
+   "fillOpacity": 0.3
+  },
+  "art": {
+   "brandMark": "markDay",
+   "hub": {
+    "idle": "catDay",
+    "empty": "sleepDay",
+    "transferring": "busyDay",
+    "done": "doneDay"
+   },
+   "windowBackground": {
+    "src": "paperDay",
+    "fit": "tile"
+   },
+   "radarBackground": {
+    "src": "skyDay",
+    "fit": "tile"
+   }
+  }
+ },
+ "dark": {
+  "colors": {
+   "Window": "#1B0F38",
+   "MicaSolid": "#1B0F38",
+   "Card": "#2A1A52",
+   "CardHover": "#3B2878",
+   "DialogSurface": "#2A1A52",
+   "RadarBg": "#151B52",
+   "AccentSubtle": "#541E5A",
+   "Text": "#FFF8E0",
+   "Text2": "#D3C2F5",
+   "Text3": "#B4A0DE",
+   "Border": "#7A5CC9",
+   "BorderStrong": "#28D9FF",
+   "Frame": "#28D9FF",
+   "BubbleFrame": "#FFE45E",
+   "Success": "#3DF0B0",
+   "SuccessBg": "#0F4A3F",
+   "Sending": "#6FB0FF",
+   "Asking": "#FFC94A",
+   "Declined": "#B4A0DE",
+   "Failed": "#FF8A9A",
+   "Error": "#FF8A9A",
+   "FloatPillBg": "#1B0F38",
+   "FloatCardBg": "#1B0F38",
+   "Highlight": "#2F1C5C"
+  },
+  "radar": {
+   "color": "#28D9FF",
+   "fill": "#3D7BFF",
+   "fillOpacity": 0.14,
+   "opacity": 0.6
+  },
+  "art": {
+   "brandMark": "markNight",
+   "hub": {
+    "idle": "catNight",
+    "empty": "sleepNight",
+    "transferring": "busyNight",
+    "done": "doneNight"
+   },
+   "windowBackground": {
+    "src": "paperNight",
+    "fit": "tile"
+   },
+   "radarBackground": {
+    "src": "skyNight",
+    "fit": "tile"
+   }
+  },
+  "shape": {
+   "card": {
+    "borderColor": "#7C5CFF",
+    "shadow": {
+     "x": 0,
+     "y": 2,
+     "color": "#FF4FA3"
+    }
+   },
+   "popup": {
+    "shadow": {
+     "x": 4,
+     "y": 4,
+     "color": "#FF4FA3"
+    }
+   }
+  }
+ },
+ "shape": {
+  "all": {
+   "corner": "step",
+   "step": 2,
+   "steps": 1
+  },
+  "card": {
+   "border": 2,
+   "borderColor": "@Frame",
+   "shadow": {
+    "x": 0,
+    "y": 2,
+    "color": "@Frame"
+   }
+  },
+  "button": {
+   "border": 0,
+   "borderColor": "@Frame",
+   "shadow": {
+    "x": 0,
+    "y": 2,
+    "color": "@Frame"
+   }
+  },
+  "input": {
+   "border": 0,
+   "borderColor": "@Frame"
+  },
+  "popup": {
+   "border": 0,
+   "borderColor": "@Frame",
+   "steps": 2,
+   "shadow": {
+    "x": 4,
+    "y": 4,
+    "color": "@Frame"
+   }
+  },
+  "toggle": {
+   "border": 0,
+   "borderColor": "@Frame"
+  },
+  "dot": {
+   "step": 1
+  },
+  "avatar": {
+   "steps": 4,
+   "step": 3,
+   "border": 3,
+   "borderColor": "@Frame"
+  },
+  "hub": {
+   "steps": 4,
+   "step": 3,
+   "border": 3,
+   "borderColor": "@Frame"
+  }
+ },
+ "radar": {
+  "shape": "octagon",
+  "line": "pixel",
+  "rings": 3,
+  "width": 4,
+  "opacity": 0.75,
+  "hubSize": 64,
+  "hubDisc": false
+ },
+ "motion": {
+  "style": "steps",
+  "steps": 6,
+  "pulse": 1.5
+ },
+ "images": {
+  "catDay": {
+   "rows": [
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "...oo......................oo...",
+    "..owwo....................owwo..",
+    "..owpwo..................owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwweheewwwwwwwwwweheewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwmwwmmwwmwwwwwwkkkwwo",
+    "owwwwwwwwwwwwmmwwmmwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwwwwwwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwwwwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#24103F",
+    "w": "#FFFFFF",
+    "s": "#E3D8FF",
+    "p": "#FF6BB5",
+    "k": "#FFB3D9",
+    "n": "#FF3D94",
+    "e": "#24103F",
+    "h": "#FFFFFF",
+    "m": "#24103F",
+    "c": "#2A6BFF",
+    "y": "#FFC400"
+   }
+  },
+  "sleepDay": {
+   "rows": [
+    "....................bbb.........",
+    ".....................b..........",
+    "....................bbb.........",
+    ".............bbbbb..............",
+    "................b...............",
+    "...oo..........b...........oo...",
+    "..owwo........b...........owwo..",
+    "..owpwo......bbbbb.......owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwewwwewwwwwwwwwwewwwewwwwwo",
+    "owwwwwweeewwwwwwwwwwwweeewwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwwwmwwmwwwwwwwwkkkwwo",
+    "owwwwwwwwwwwwwwmmwwwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwwwwwwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwwwwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#24103F",
+    "w": "#FFFFFF",
+    "s": "#E3D8FF",
+    "p": "#FF6BB5",
+    "k": "#FFB3D9",
+    "n": "#FF3D94",
+    "e": "#24103F",
+    "m": "#24103F",
+    "c": "#2A6BFF",
+    "y": "#FFC400",
+    "b": "#2A6BFF"
+   }
+  },
+  "busyDay": {
+   "rows": [
+    "................................",
+    "...............yyy..............",
+    "..............yyy...............",
+    ".............yyyyyy.............",
+    "...............yyy..............",
+    "...oo.........yy...........oo...",
+    "..owwo.......yy...........owwo..",
+    "..owpwo......y...........owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwweheewwwwwwwwwweheewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwwmmmmmmwwwwwwwkkkwwo",
+    "owwwwwwwwwwwwmttttmwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwmttmwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwmmwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#24103F",
+    "w": "#FFFFFF",
+    "s": "#E3D8FF",
+    "p": "#FF6BB5",
+    "k": "#FFB3D9",
+    "n": "#FF3D94",
+    "e": "#24103F",
+    "h": "#FFFFFF",
+    "m": "#24103F",
+    "t": "#FF3D94",
+    "c": "#2A6BFF",
+    "y": "#FFC400"
+   }
+  },
+  "doneDay": {
+   "rows": [
+    "..y.......................g.....",
+    ".yyy......................g.....",
+    "..y.....................ggggg...",
+    ".............rr.rr........g.....",
+    ".............rrrrr........g.....",
+    "...oo........rrrrr.........oo...",
+    "..owwo........rrr.........owwo..",
+    "..owpwo........r.........owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwwewwewwwwwwwwwwewwewwwwwwo",
+    "owwwwwwewwewwwwwwwwwwewwewwwwwwo",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwwmmmmmmwwwwwwwkkkwwo",
+    "owwwwwwwwwwwwmttttmwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwmttmwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwmmwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#24103F",
+    "w": "#FFFFFF",
+    "s": "#E3D8FF",
+    "p": "#FF6BB5",
+    "k": "#FFB3D9",
+    "n": "#FF3D94",
+    "e": "#24103F",
+    "m": "#24103F",
+    "t": "#FF3D94",
+    "c": "#2A6BFF",
+    "y": "#FFC400",
+    "r": "#FF3D94",
+    "g": "#00B98A"
+   }
+  },
+  "catNight": {
+   "rows": [
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "...oo......................oo...",
+    "..owwo....................owwo..",
+    "..owpwo..................owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwweheewwwwwwwwwweheewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwmwwmmwwmwwwwwwkkkwwo",
+    "owwwwwwwwwwwwmmwwmmwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwwwwwwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwwwwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#28D9FF",
+    "w": "#3A2472",
+    "s": "#2A1757",
+    "p": "#FF6BB5",
+    "k": "#6A2F86",
+    "n": "#FF6BB5",
+    "e": "#FFE45E",
+    "h": "#FFFFFF",
+    "m": "#28D9FF",
+    "c": "#FF4FA3",
+    "y": "#FFE45E"
+   }
+  },
+  "sleepNight": {
+   "rows": [
+    "....................bbb.........",
+    ".....................b..........",
+    "....................bbb.........",
+    ".............bbbbb..............",
+    "................b...............",
+    "...oo..........b...........oo...",
+    "..owwo........b...........owwo..",
+    "..owpwo......bbbbb.......owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwewwwewwwwwwwwwwewwwewwwwwo",
+    "owwwwwweeewwwwwwwwwwwweeewwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwwwmwwmwwwwwwwwkkkwwo",
+    "owwwwwwwwwwwwwwmmwwwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwwwwwwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwwwwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#28D9FF",
+    "w": "#3A2472",
+    "s": "#2A1757",
+    "p": "#FF6BB5",
+    "k": "#6A2F86",
+    "n": "#FF6BB5",
+    "e": "#FFE45E",
+    "m": "#28D9FF",
+    "c": "#FF4FA3",
+    "y": "#FFE45E",
+    "b": "#6FB0FF"
+   }
+  },
+  "busyNight": {
+   "rows": [
+    "................................",
+    "...............yyy..............",
+    "..............yyy...............",
+    ".............yyyyyy.............",
+    "...............yyy..............",
+    "...oo.........yy...........oo...",
+    "..owwo.......yy...........owwo..",
+    "..owpwo......y...........owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwweheewwwwwwwwwweheewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwweeeewwwwwwwwwweeeewwwwwwo",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwwmmmmmmwwwwwwwkkkwwo",
+    "owwwwwwwwwwwwmttttmwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwmttmwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwmmwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#28D9FF",
+    "w": "#3A2472",
+    "s": "#2A1757",
+    "p": "#FF6BB5",
+    "k": "#6A2F86",
+    "n": "#FF6BB5",
+    "e": "#FFE45E",
+    "h": "#FFFFFF",
+    "m": "#28D9FF",
+    "t": "#FF4FA3",
+    "c": "#FF4FA3",
+    "y": "#FFE45E"
+   }
+  },
+  "doneNight": {
+   "rows": [
+    "..y.......................g.....",
+    ".yyy......................g.....",
+    "..y.....................ggggg...",
+    ".............rr.rr........g.....",
+    ".............rrrrr........g.....",
+    "...oo........rrrrr.........oo...",
+    "..owwo........rrr.........owwo..",
+    "..owpwo........r.........owpwo..",
+    "..owppwo................owppwo..",
+    "..owpppwo..............owpppwo..",
+    "..owppppwoooooooooooooowppppwo..",
+    "..owpppwwwwwwwwwwwwwwwwwwpppwo..",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwweewwwwwwwwwwwweewwwwwwwo",
+    "owwwwwwewwewwwwwwwwwwewwewwwwwwo",
+    "owwwwwwewwewwwwwwwwwwewwewwwwwwo",
+    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
+    "owwwwwwwwwwwwwnnnnwwwwwwwwwwwwwo",
+    "owkkkkwwwwwwwwwnnwwwwwwwwwkkkkwo",
+    "owwkkkwwwwwwwmmmmmmwwwwwwwkkkwwo",
+    "owwwwwwwwwwwwmttttmwwwwwwwwwwwwo",
+    "oswwwwwwwwwwwwmttmwwwwwwwwwwwwso",
+    ".osswwwwwwwwwwwmmwwwwwwwwwwwsso.",
+    ".oossssssssssssoossssssssssssoo.",
+    "..ooccccccccccoyyoccccccccccoo..",
+    "...ooooooooooooyooooooooooooo...",
+    "...............oo...............",
+    "................................",
+    "................................"
+   ],
+   "palette": {
+    "o": "#28D9FF",
+    "w": "#3A2472",
+    "s": "#2A1757",
+    "p": "#FF6BB5",
+    "k": "#6A2F86",
+    "n": "#FF6BB5",
+    "e": "#FFE45E",
+    "m": "#28D9FF",
+    "t": "#FF4FA3",
+    "c": "#FF4FA3",
+    "y": "#FFE45E",
+    "r": "#FF4FA3",
+    "g": "#3DF0B0"
+   }
+  },
+  "markDay": {
+   "rows": [
+    ".o.......o.",
+    "opo.....opo",
+    "oppo...oppo",
+    "owwooooowwo",
+    "owwwwwwwwwo",
+    "owewwwwwewo",
+    "owewwwwwewo",
+    "okkwwnwwkko",
+    "owwwwwwwwwo",
+    ".ooooooooo."
+   ],
+   "palette": {
+    "o": "#24103F",
+    "w": "#FFFFFF",
+    "p": "#FF6BB5",
+    "k": "#FFB3D9",
+    "n": "#FF3D94",
+    "e": "#24103F"
+   }
+  },
+  "markNight": {
+   "rows": [
+    ".o.......o.",
+    "opo.....opo",
+    "oppo...oppo",
+    "owwooooowwo",
+    "owwwwwwwwwo",
+    "owewwwwwewo",
+    "owewwwwwewo",
+    "okkwwnwwkko",
+    "owwwwwwwwwo",
+    ".ooooooooo."
+   ],
+   "palette": {
+    "o": "#28D9FF",
+    "w": "#3A2472",
+    "p": "#FF6BB5",
+    "k": "#6A2F86",
+    "n": "#FF6BB5",
+    "e": "#FFE45E"
+   }
+  },
+  "ears": {
+   "rows": [
+    "..oo.......................oo..",
+    "..oeo.....................oeo..",
+    "..oeeo...................oeeo..",
+    "..oeeeo.................oeeeo..",
+    "..oeeeeo...............oeeeeo..",
+    "..oeeeo.................oeeeo..",
+    "..oeeo...................oeeo..",
+    "..oeo.....................oeo..",
+    "..oo.......................oo..",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "...............................",
+    "..............................."
+   ],
+   "palette": {
+    "o": "@Frame",
+    "e": "#FF9FD0"
+   }
+  },
+  "i.home": {
+   "rows": [
+    "....xx....",
+    "...xxxx...",
+    "..xxffxx..",
+    ".xxffffxx.",
+    "xxffffffxx",
+    ".xffffffx.",
+    ".xffxxffx.",
+    ".xffxxffx.",
+    ".xffxxffx.",
+    ".xxxxxxxx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.settings": {
+   "rows": [
+    "...xxxx...",
+    ".x.xxxx.x.",
+    ".xxxxxxxx.",
+    "xxxxffxxxx",
+    "xxxffffxxx",
+    "xxxffffxxx",
+    "xxxxffxxxx",
+    ".xxxxxxxx.",
+    ".x.xxxx.x.",
+    "...xxxx..."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.network": {
+   "rows": [
+    "..xxxxxx..",
+    ".xffxxffx.",
+    "xffxffxffx",
+    "xxxxxxxxxx",
+    "xffxffxffx",
+    "xffxffxffx",
+    "xxxxxxxxxx",
+    "xffxffxffx",
+    ".xffxxffx.",
+    "..xxxxxx.."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.account": {
+   "rows": [
+    "...xxxx...",
+    "..xffffx..",
+    "..xffffx..",
+    "..xffffx..",
+    "...xxxx...",
+    "..........",
+    "..xxxxxx..",
+    ".xffffffx.",
+    "xffffffffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.share": {
+   "rows": [
+    ".......x..",
+    ".......xx.",
+    "xxxxxxxxxx",
+    ".......xx.",
+    "..x....x..",
+    ".xx.......",
+    "xxxxxxxxxx",
+    ".xx.......",
+    "..x......."
+   ]
+  },
+  "i.plugins": {
+   "rows": [
+    "xxxx..xxxx",
+    "xffx..xffx",
+    "xffx..xffx",
+    "xxxx..xxxx",
+    "..........",
+    "..........",
+    "xxxx...x..",
+    "xffx..xxx.",
+    "xffx...x..",
+    "xxxx......"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.store": {
+   "rows": [
+    ".xxxxxxxx.",
+    "xxfxxxxfxx",
+    "xxfxxxxfxx",
+    "xxxxxxxxxx",
+    ".xffffffx.",
+    ".xfxxfffx.",
+    ".xfxxfxxx.",
+    ".xfxxfxxx.",
+    ".xfxxfffx.",
+    ".xxxxxxxx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.info": {
+   "rows": [
+    "..xxxxxx..",
+    ".xffffffx.",
+    "xfffxxfffx",
+    "xffffffffx",
+    "xfffxxfffx",
+    "xfffxxfffx",
+    "xfffxxfffx",
+    "xfffxxfffx",
+    ".xffffffx.",
+    "..xxxxxx.."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.assistant": {
+   "rows": [
+    "......xxx",
+    ".....xxx.",
+    "....xxx..",
+    "...xxx...",
+    "..xxxxxxx",
+    ".xxxxxxx.",
+    "...xxx...",
+    "..xxx....",
+    ".xxx.....",
+    "xxx......"
+   ]
+  },
+  "i.history": {
+   "rows": [
+    "..xxxxxx..",
+    ".xffffffx.",
+    "xfffxffffx",
+    "xfffxffffx",
+    "xfffxffffx",
+    "xfffxxxffx",
+    "xffffffffx",
+    "xffffffffx",
+    ".xffffffx.",
+    "..xxxxxx.."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.phone": {
+   "rows": [
+    ".xxxxxx.",
+    "xffffffx",
+    "xffffffx",
+    "xffffffx",
+    "xffffffx",
+    "xffffffx",
+    "xffffffx",
+    "xffffffx",
+    "xxxxxxxx",
+    "xffxxffx",
+    ".xxxxxx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.tablet": {
+   "rows": [
+    "xxxxxxxxxx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xfffxxfffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.laptop": {
+   "rows": [
+    ".xxxxxxx.",
+    ".xfffffx.",
+    ".xfffffx.",
+    ".xfffffx.",
+    ".xfffffx.",
+    ".xxxxxxx.",
+    ".........",
+    "xxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.desktop": {
+   "rows": [
+    "xxxxxxxxx",
+    "xfffffffx",
+    "xfffffffx",
+    "xfffffffx",
+    "xfffffffx",
+    "xxxxxxxxx",
+    "...xxx...",
+    "...xxx...",
+    ".xxxxxxx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.send": {
+   "rows": [
+    "x.........",
+    "xxx.......",
+    "xxxxx.....",
+    ".xxxxxx...",
+    "..xxxxxxx.",
+    "xxxxxxxxxx",
+    "..xxxxxxx.",
+    ".xxxxxx...",
+    "xxxxx.....",
+    "xxx.......",
+    "x........."
+   ]
+  },
+  "i.check": {
+   "rows": [
+    "..........xx",
+    ".........xxx",
+    "........xxx.",
+    ".......xxx..",
+    "xx....xxx...",
+    "xxx..xxx....",
+    ".xxxxxx.....",
+    "..xxxx......",
+    "...xx......."
+   ]
+  },
+  "i.star": {
+   "rows": [
+    ".....xx.....",
+    ".....xx.....",
+    "....xxxx....",
+    "xxxxxxxxxxxx",
+    ".xxxxxxxxxx.",
+    "..xxxxxxxx..",
+    "..xxxxxxxx..",
+    "..xxxxxxxx..",
+    ".xxxx..xxxx.",
+    ".xx......xx."
+   ]
+  },
+  "i.starOutline": {
+   "rows": [
+    ".....xx.....",
+    ".....xx.....",
+    "....xffx....",
+    "xxxxxffxxxxx",
+    ".xffffffffx.",
+    "..xffffffx..",
+    "..xffffffx..",
+    "..xffxxffx..",
+    ".xfxx..xxfx.",
+    ".xx......xx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.folder": {
+   "rows": [
+    ".xxxxx......",
+    "xxfffxx.....",
+    "xfffffxxxxxx",
+    "xffffffffffx",
+    "xxxxxxxxxxxx",
+    "xffffffffffx",
+    "xffffffffffx",
+    "xffffffffffx",
+    "xxxxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.file": {
+   "rows": [
+    "xxxxxxx...",
+    "xfffffxx..",
+    "xfffffxxx.",
+    "xfffffxxxx",
+    "xffffffffx",
+    "xfxxxxxxfx",
+    "xffffffffx",
+    "xfxxxxxxfx",
+    "xffffffffx",
+    "xfxxxxfffx",
+    "xffffffffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.add": {
+   "rows": [
+    "....xx....",
+    "....xx....",
+    "....xx....",
+    "....xx....",
+    "xxxxxxxxxx",
+    "xxxxxxxxxx",
+    "....xx....",
+    "....xx....",
+    "....xx....",
+    "....xx...."
+   ]
+  },
+  "i.radar": {
+   "rows": [
+    "...xxxxxx...",
+    "..x......x..",
+    ".x..xxxx..x.",
+    "x..x....x..x",
+    "x.x..xx..x.x",
+    "x.x.xxxx.x.x",
+    "x.x.xxxx.x.x",
+    "x.x..xx..x.x",
+    "x..x....x..x",
+    ".x..xxxx..x.",
+    "..x......x..",
+    "...xxxxxx..."
+   ]
+  },
+  "i.list": {
+   "rows": [
+    "xx.xxxxxxxxx",
+    "xx.xxxxxxxxx",
+    "............",
+    "............",
+    "xx.xxxxxxxxx",
+    "xx.xxxxxxxxx",
+    "............",
+    "............",
+    "xx.xxxxxxxxx",
+    "xx.xxxxxxxxx"
+   ]
+  },
+  "i.grid": {
+   "rows": [
+    "xxxxx..xxxxx",
+    "xxxxx..xxxxx",
+    "xxxxx..xxxxx",
+    "xxxxx..xxxxx",
+    "............",
+    "............",
+    "xxxxx..xxxxx",
+    "xxxxx..xxxxx",
+    "xxxxx..xxxxx",
+    "xxxxx..xxxxx"
+   ]
+  },
+  "i.moon": {
+   "rows": [
+    "...xxxx...",
+    "..xxx.....",
+    ".xxx......",
+    "xxx.......",
+    "xxx.......",
+    "xxx.......",
+    "xxxx.....x",
+    ".xxxx..xxx",
+    "..xxxxxxx.",
+    "...xxxxx.."
+   ]
+  },
+  "i.sun": {
+   "rows": [
+    ".....xx.....",
+    ".x...xx...x.",
+    "..x......x..",
+    "....xxxx....",
+    "...xxxxxx...",
+    "xx.xxxxxx.xx",
+    "xx.xxxxxx.xx",
+    "...xxxxxx...",
+    "....xxxx....",
+    "..x......x..",
+    ".x...xx...x.",
+    ".....xx....."
+   ]
+  },
+  "i.wifi": {
+   "rows": [
+    "..xxxxxx..",
+    ".x......x.",
+    "x..xxxx..x",
+    "..x....x..",
+    "....xx....",
+    "...x..x...",
+    "....xx....",
+    "....xx...."
+   ]
+  },
+  "i.wifiFair": {
+   "rows": [
+    "..........",
+    "..........",
+    "...xxxx...",
+    "..x....x..",
+    "....xx....",
+    "...x..x...",
+    "....xx....",
+    "....xx...."
+   ]
+  },
+  "i.wifiWeak": {
+   "rows": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "....xx....",
+    "...x..x...",
+    "....xx....",
+    "....xx...."
+   ]
+  },
+  "i.open": {
+   "rows": [
+    ".....xxxxx",
+    "......xxxx",
+    ".......xxx",
+    "xxxx..xx.x",
+    "x....xx..x",
+    "x...xx....",
+    "x..xx.....",
+    "x.......x.",
+    "x.......x.",
+    "xxxxxxxxx."
+   ]
+  },
+  "i.link": {
+   "rows": [
+    "......xxxx.",
+    ".....xx..xx",
+    "....xx....x",
+    "...xx....xx",
+    "..xx.xx.xx.",
+    ".xx.xx.xx..",
+    "xx....xx...",
+    "x....xx....",
+    "xx..xx.....",
+    ".xxxx......"
+   ]
+  },
+  "i.close": {
+   "rows": [
+    "x......x",
+    "xx....xx",
+    ".xx..xx.",
+    "..xxxx..",
+    "..xxxx..",
+    ".xx..xx.",
+    "xx....xx",
+    "x......x"
+   ]
+  },
+  "i.menu": {
+   "rows": [
+    "xxxxxxxxxx",
+    "xxxxxxxxxx",
+    "..........",
+    "..........",
+    "xxxxxxxxxx",
+    "xxxxxxxxxx",
+    "..........",
+    "..........",
+    "xxxxxxxxxx",
+    "xxxxxxxxxx"
+   ]
+  },
+  "i.down": {
+   "rows": [
+    "xx......xx",
+    "xxx....xxx",
+    ".xxx..xxx.",
+    "..xxxxxx..",
+    "...xxxx...",
+    "....xx...."
+   ]
+  },
+  "i.up": {
+   "rows": [
+    "....xx....",
+    "...xxxx...",
+    "..xxxxxx..",
+    ".xxx..xxx.",
+    "xxx....xxx",
+    "xx......xx"
+   ]
+  },
+  "i.e72b": {
+   "rows": [
+    "....xx....",
+    "...xx.....",
+    "..xx......",
+    ".xx.......",
+    "xxxxxxxxxx",
+    "xxxxxxxxxx",
+    ".xx.......",
+    "..xx......",
+    "...xx.....",
+    "....xx...."
+   ]
+  },
+  "i.download": {
+   "rows": [
+    "....xx....",
+    "....xx....",
+    "....xx....",
+    ".x..xx..x.",
+    ".xx.xx.xx.",
+    "..xxxxxx..",
+    "...xxxx...",
+    "....xx....",
+    "..........",
+    "xxxxxxxxxx"
+   ]
+  },
+  "i.copy": {
+   "rows": [
+    "...xxxxxxx",
+    "...xfffffx",
+    "...xfffffx",
+    "xxxxxxxffx",
+    "xfffffxffx",
+    "xfffffxffx",
+    "xfffffxffx",
+    "xfffffxxxx",
+    "xfffffx...",
+    "xxxxxxx..."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.lock": {
+   "rows": [
+    "...xxxx...",
+    "..xffffx..",
+    "..xffffx..",
+    ".xxxxxxxx.",
+    ".xxxxxxxx.",
+    ".xxxffxxx.",
+    ".xxxffxxx.",
+    ".xxxxxxxx.",
+    ".xxxxxxxx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.warning": {
+   "rows": [
+    "....xx....",
+    "....xx....",
+    "...xffx...",
+    "...xffx...",
+    "..xfxxfx..",
+    "..xfxxfx..",
+    ".xffffffx.",
+    ".xffxxffx.",
+    "xffffffffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.note": {
+   "rows": [
+    "........xx",
+    ".......xfx",
+    "......xfx.",
+    ".....xfx..",
+    "....xfx...",
+    "...xfx....",
+    "..xfx.....",
+    ".xxx......",
+    ".xx.......",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.package": {
+   "rows": [
+    ".xxxxxxxx.",
+    "xfffxxfffx",
+    "xfffxxfffx",
+    "xxxxxxxxxx",
+    "xfffxxfffx",
+    "xfffxxfffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.cloud": {
+   "rows": [
+    "....xxxx....",
+    "...xffffx...",
+    ".xxffffffx..",
+    "xfffffffffxx",
+    "xffffffffffx",
+    "xffffffffffx",
+    ".xxxxxxxxxx."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.speed": {
+   "rows": [
+    "..xxxxxx..",
+    ".xffffffx.",
+    "xfxffffxfx",
+    "xffffffxfx",
+    "xfffffxffx",
+    "xffffxfffx",
+    "xfffxxfffx",
+    "xfffxxfffx",
+    ".xffffffx.",
+    "..xxxxxx.."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.e81e": {
+   "rows": [
+    "....xx....",
+    "..xxffxx..",
+    "xxffffffxx",
+    "..xxffxx..",
+    "x...xx...x",
+    ".xx....xx.",
+    "xffxxxxffx",
+    ".xxffffxx.",
+    "...xffx...",
+    "....xx...."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.document": {
+   "rows": [
+    "xxxxxxxx..",
+    "xfffffxxx.",
+    "xffffffxxx",
+    "xfxxxffffx",
+    "xffffffffx",
+    "xfxxxxxxfx",
+    "xffffffffx",
+    "xfxxxxxxfx",
+    "xffffffffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.feedback": {
+   "rows": [
+    ".xxxxxxxx.",
+    "xffffffffx",
+    "xffffffffx",
+    "xfxxffxxfx",
+    "xfxxffxxfx",
+    "xffffffffx",
+    ".xxxfxxxx.",
+    "...xfx....",
+    "...xx.....",
+    "...x......"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.library": {
+   "rows": [
+    "xxxxxx....",
+    "xfxxfx....",
+    "xfxxfxxxx.",
+    "xfxxfxffx.",
+    "xfxxfxffxx",
+    "xfxxfxxffx",
+    "xfxxfxxffx",
+    "xfxxfx.xfx",
+    "xfxxfx.xxx",
+    "xxxxxx...."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.tools": {
+   "rows": [
+    ".......xx.",
+    "......xx..",
+    "......xx.x",
+    "......xxxx",
+    ".....xxxx.",
+    "....xxx...",
+    "...xxx....",
+    ".xxxx.....",
+    "xxfxx.....",
+    "xxxx......"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.chart": {
+   "rows": [
+    "x.........",
+    "x......xx.",
+    "x......xx.",
+    "x..xx..xx.",
+    "x..xx..xx.",
+    "x..xx..xx.",
+    "x..xx..xx.",
+    "x..xx..xx.",
+    "x.........",
+    "xxxxxxxxxx"
+   ]
+  },
+  "i.log": {
+   "rows": [
+    "xxxxxxxxxx",
+    "xffffffffx",
+    "xfffxffffx",
+    "xfffxffffx",
+    "xffxfxfffx",
+    "xxxxfxfxxx",
+    "xfffffxffx",
+    "xfffffxffx",
+    "xffffffffx",
+    "xxxxxxxxxx"
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.radioOff": {
+   "rows": [
+    "..xxxxxx..",
+    ".xffffffx.",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    "xffffffffx",
+    ".xffffffx.",
+    "..xxxxxx.."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.radioOn": {
+   "rows": [
+    "..xxxxxx..",
+    ".xffffffx.",
+    "xffxxxxffx",
+    "xfxxxxxxfx",
+    "xfxxxxxxfx",
+    "xfxxxxxxfx",
+    "xfxxxxxxfx",
+    "xffxxxxffx",
+    ".xffffffx.",
+    "..xxxxxx.."
+   ],
+   "palette": {
+    "f": "@Card"
+   }
+  },
+  "i.cancel": {
+   "rows": [
+    "x......x",
+    "xx....xx",
+    ".xx..xx.",
+    "..xxxx..",
+    "..xxxx..",
+    ".xx..xx.",
+    "xx....xx",
+    "x......x"
+   ]
+  },
+  "i.wifiGood": {
+   "rows": [
+    "..xxxxxx..",
+    ".x......x.",
+    "x..xxxx..x",
+    "..x....x..",
+    "....xx....",
+    "...x..x...",
+    "....xx....",
+    "....xx...."
+   ]
+  },
+  "paperDay": {
+   "rows": [
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "............................a...................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    ".......a........................................................",
+    "......aaa.......................................................",
+    ".......a........................................................",
+    "................................................................",
+    "................................................................",
+    "...............................................a.a..............",
+    "...............................................aaa..............",
+    "................................................a...............",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "..................a.............................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    ".....................................a..........................",
+    "....................................aaa.........................",
+    ".....................................a..........................",
+    "................................................................",
+    "..........................................................a.....",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "........a.a.....................................................",
+    "........aaa.....................................................",
+    ".........a......................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "...........................a....................................",
+    ".................................................a..............",
+    "................................................aaa.............",
+    ".................................................a..............",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "............................................................a...",
+    "................................................................",
+    "................................................................",
+    "................................................................"
+   ],
+   "palette": {
+    "a": "#FFF1A6"
+   }
+  },
+  "paperNight": {
+   "rows": [
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "............................a...................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    ".......a........................................................",
+    "......aaa.......................................................",
+    ".......a........................................................",
+    "................................................................",
+    "................................................................",
+    "...............................................a.a..............",
+    "...............................................aaa..............",
+    "................................................a...............",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "..................a.............................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    ".....................................a..........................",
+    "....................................aaa.........................",
+    ".....................................a..........................",
+    "................................................................",
+    "..........................................................a.....",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "........a.a.....................................................",
+    "........aaa.....................................................",
+    ".........a......................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "...........................a....................................",
+    ".................................................a..............",
+    "................................................aaa.............",
+    ".................................................a..............",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "............................................................a...",
+    "................................................................",
+    "................................................................",
+    "................................................................"
+   ],
+   "palette": {
+    "a": "#2B1B57"
+   }
+  },
+  "skyDay": {
+   "rows": [
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".....................................................................................a..........",
+    "....................................................................................aaa.........",
+    "............aaaa.....................................................................a..........",
+    "..........aaaaaaaa..aaa.........................................................................",
+    ".........aaaaaaaaaaaaaaa........................................................................",
+    ".......aaaaaaaaaaaaaaaaaa.......................................................................",
+    "......aaaaaaaaaaaaaaaaaaaa..................a.a.................................................",
+    "......aaaaaaaaaaaaaaaaaaaa..................aaa.................................................",
+    ".......bbbbbbbbbbbbbbbbbb....................a..................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".................................................................aaaa...........................",
+    "...............................................................aaaaaaaa.........................",
+    "..............................................................aaaaaaaaaa........................",
+    "...............................................................bbbbbbbb.........................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "...................a............................................................................",
+    "..................aaa...........................................................................",
+    "...................a............................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "....................................................................................a.a.........",
+    "....................................................................................aaa.........",
+    ".......................................aaaa..........................................a..........",
+    ".....................................aaaaaaaa...................................................",
+    "....................................aaaaaaaaaa..................................................",
+    ".....................................bbbbbbbb...................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..........................................................a.....................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "....a...........................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..........................................................................aaaa..................",
+    "........................................................................aaaaaaaa..aaa...........",
+    ".......................................................................aaaaaaaaaaaaaaa..........",
+    ".....................................................................aaaaaaaaaaaaaaaaaa.........",
+    "....................................................................aaaaaaaaaaaaaaaaaaaa........",
+    "....................................................................aaaaaaaaaaaaaaaaaaaa........",
+    "........................................a............................bbbbbbbbbbbbbbbbbb.........",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".............aaaa......................................a........................................",
+    "...........aaaaaaaa...................................aaa.......................................",
+    "..........aaaaaaaaaa...................................a........................................",
+    "...........bbbbbbbb.............................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..........................................................................................a.....",
+    "................................................................................................",
+    "..............................a.a...............................................................",
+    "..............................aaa...............................................................",
+    "...............................a................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................"
+   ],
+   "palette": {
+    "a": "#FFDCF1",
+    "b": "#FFD2EC"
+   }
+  },
+  "skyNight": {
+   "rows": [
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..........................a.....................................................................",
+    "................................................................................................",
+    "....................................................a...........................................",
+    "................................................................................................",
+    "..........a.....................................................................................",
+    "..........a.....................................................................................",
+    "........aabaa...................................................................................",
+    "..........a.....................................................................................",
+    "..........a...................................................................a.................",
+    "..............................................................................a.................",
+    "............................................................................aabaa...............",
+    "..............................................................................a.................",
+    "..............................................................................a.................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".........................................a......................................................",
+    "........................................aaa.....................................................",
+    ".........................................a......................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "............................a...........................................................a.......",
+    "................................................................................................",
+    "......a.........................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..............................................................a.................................",
+    "..............................................................a.................................",
+    "............................................................aabaa...............................",
+    "..............................................................a.................................",
+    "..............................................................a.................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".....................a..........................................................................",
+    "....................aaa.........................................................................",
+    ".....................a..........................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..............................................a.................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".....................................................................................a..........",
+    "....................................................................................aaa.........",
+    ".....................................................................................a..........",
+    "................................................................................................",
+    "......................................................................a.........................",
+    "................................................................................................",
+    "............a...................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "......................................a.........................................................",
+    "......................................a.........................................................",
+    "....................................aabaa.......................................................",
+    "......................................a.........................................................",
+    "......................................a.........................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".......a........................................................................................",
+    "......aaa.......................................................................................",
+    ".......a.................................................................a......................",
+    "........................................................................aaa.....................",
+    ".........................................................................a......................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "..............................a.......................a.........................................",
+    "................................................................................................",
+    "..........................................................................................a.....",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................"
+   ],
+   "palette": {
+    "a": "#2B4FA0",
+    "b": "#7FE9FF"
+   }
+  }
+ },
+ "icons": {
+  "home": "i.home",
+  "settings": "i.settings",
+  "network": "i.network",
+  "account": "i.account",
+  "share": "i.share",
+  "plugins": "i.plugins",
+  "store": "i.store",
+  "info": "i.info",
+  "assistant": "i.assistant",
+  "history": "i.history",
+  "phone": "i.phone",
+  "tablet": "i.tablet",
+  "laptop": "i.laptop",
+  "desktop": "i.desktop",
+  "send": "i.send",
+  "check": "i.check",
+  "star": "i.star",
+  "starOutline": "i.starOutline",
+  "folder": "i.folder",
+  "file": "i.file",
+  "add": "i.add",
+  "radar": "i.radar",
+  "list": "i.list",
+  "grid": "i.grid",
+  "moon": "i.moon",
+  "sun": "i.sun",
+  "wifi": "i.wifi",
+  "wifiFair": "i.wifiFair",
+  "wifiWeak": "i.wifiWeak",
+  "open": "i.open",
+  "link": "i.link",
+  "close": "i.close",
+  "menu": "i.menu",
+  "down": "i.down",
+  "up": "i.up",
+  "e72b": "i.e72b",
+  "download": "i.download",
+  "copy": "i.copy",
+  "lock": "i.lock",
+  "warning": "i.warning",
+  "note": "i.note",
+  "package": "i.package",
+  "cloud": "i.cloud",
+  "speed": "i.speed",
+  "e81e": "i.e81e",
+  "document": "i.document",
+  "feedback": "i.feedback",
+  "library": "i.library",
+  "tools": "i.tools",
+  "chart": "i.chart",
+  "log": "i.log",
+  "radioOff": "i.radioOff",
+  "radioOn": "i.radioOn",
+  "cancel": "i.cancel",
+  "wifiGood": "i.wifiGood"
+ },
+ "art": {
+  "avatarFrame": "ears"
+ },
+ "brandMark": "cat"
+}
