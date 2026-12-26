@@ -57,6 +57,12 @@ class Themes(unittest.TestCase):
             with self.subTest(css=css[:50]), self.assertRaises(store.Bad):
                 store.read_theme(package(css=css), 'tidal-blue')
 
+    def test_a_font_may_be_larger_than_a_picture(self):
+        big = b'\0' * (5 * 1024 * 1024)
+        store.read_theme(package(files={'fonts/cjk.ttf': big}), 'tidal-blue')
+        with self.assertRaises(store.Bad):
+            store.read_theme(package(files={'assets/big.png': big}), 'tidal-blue')
+
     def test_zip_paths(self):
         for path in ('assets/../x.png', 'assets/./x.png', 'theme.exe', 'THEME.JSON', 'Styles.css'):
             with self.assertRaises(store.Bad):

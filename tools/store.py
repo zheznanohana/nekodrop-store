@@ -68,6 +68,7 @@ MAX_THEME_JSON = 256 * 1024
 MAX_THEME_PACK = 16 * 1024 * 1024
 MAX_THEME_ENTRIES = 64
 MAX_THEME_ASSET = 4 * 1024 * 1024
+MAX_THEME_FONT = 12 * 1024 * 1024  # same as the app: a font with Chinese glyphs is large
 MAX_THEME_XAML = 256 * 1024
 MAX_PREVIEW = 2 * 1024 * 1024
 # styles.xaml may only describe looks. nekodrop's XAML sandbox (ThemeXamlSandbox.cs)
@@ -397,8 +398,9 @@ def read_theme(data, folder_id):
             raise Bad(f'unsafe path in the theme: {n}')
         if n.endswith('/'):
             continue
-        if info.file_size > MAX_THEME_ASSET or info.flag_bits & 0x1:
-            raise Bad(f'{n}: larger than 4 MB or encrypted')
+        limit = MAX_THEME_FONT if n.startswith('fonts/') else MAX_THEME_ASSET
+        if info.file_size > limit or info.flag_bits & 0x1:
+            raise Bad(f'{n}: larger than {limit >> 20} MB or encrypted')
         total += info.file_size
         if total > 64 * 1024 * 1024:
             raise Bad('the theme unpacks to more than 64 MB')

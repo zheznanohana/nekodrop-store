@@ -24,13 +24,33 @@ nekodrop 的官方模块商店，显示在 nekodrop 的「设置 → 商店」�
 
 ## Submitting a theme / 提交主题
 
-A pull request adding `themes/<id>/` with `<id>.nekotheme` (single JSON or ZIP pack, as in nekodrop's [THEMES.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/THEMES.md)) and a `preview.png` (or `.jpg` / `.webp`, at most 2 MB). Check it first with `nekodrop.exe --validate-theme <id>.nekotheme`. Themes are listed in the same signed `index.json` (`"themes"`, `"type": "theme"`) and installed per user, without administrator rights.
+Send a pull request adding `themes/<id>/`:
 
-提 PR 新增 `themes/<id>/`：`<id>.nekotheme`（单个 JSON 或 ZIP 包，格式见 [THEMES.md](https://github.com/zheznanohana/nekodrop/blob/main/docs/THEMES.md)）和一张 `preview.png`（或 `.jpg` / `.webp`，不超过 2 MB）。提交前先用 `nekodrop.exe --validate-theme <id>.nekotheme` 检查。主题写在同一个签名的 `index.json` 里（`"themes"`，`"type": "theme"`），装在用户目录，不需要管理员权限。
+| File | |
+| --- | --- |
+| `<id>.nekotheme` | One JSON file, or a ZIP with `theme.json`, `assets/` and `fonts/`. `id` matches the folder and is not a built-in one. `author` is required, and `version` too for `schemaVersion` 3. |
+| `preview.png` (or `.jpg` / `.webp`) | At most 2 MB. Show the light and the dark look side by side when the theme has both. |
+| `README.md` | Optional: a short description and the oldest nekodrop version it needs. |
 
-The store accepts integer `schemaVersion` 1, 2 and 3. For v3, set an explicit string `version` (e.g. `"1.0.0"`). Optional ZIP-root `styles.css` must be UTF-8, at most 256 KiB, with scoped `.nd-*` selectors and only local `nd-theme://assets/…` image references. GPUI uses the JSON palette and geometry, not CSS or XAML. Install the Themes module and add the theme from the online store before selecting it in General settings. Legacy WPF clients may require v1/v2.
+Limits: 256 KB for JSON, 4 MB for a picture, 12 MB for a font, 16 MB for the pack. The [theme guide](https://github.com/zheznanohana/nekodrop/blob/main/docs/wiki/Theme-Guide-en.md) lists every field; [`themes/pixel-pop`](themes/pixel-pop) is a complete example in one JSON file. Shapes, icons, art, radar and motion need nekodrop v3.6.10 or later; older versions use only the colours, corner radii and layout.
 
-商店接受整数 `schemaVersion` 1、2、3。v3 请明确填写字符串 `version`（如 `"1.0.0"`）。ZIP 根目录可选 `styles.css`（UTF-8，最多 256 KiB），选择器限定在 `.nd-*`，图片只能引用包内 `nd-theme://assets/…`。GPUI 读取 JSON 配色和几何参数，不直接渲染 CSS 或 XAML。启用主题模块、从在线商店安装后，主题才会进入常规设置中的选择区。兼顾旧版 WPF 时建议使用 v1/v2。
+Before sending, run `nekodrop.exe --validate-theme <id>.nekotheme` and look at it with `nekodrop.exe --demo --theme=<id>.nekotheme`, also with `--dark`. Use only art and fonts you may redistribute. To publish a new version, raise `version` and replace the file.
+
+The current client reads `theme.json`. `styles.xaml` (old WPF client) and `styles.css` (v3, retired WebView builds) are still accepted for older versions and ignored by the current one.
+
+提 PR 新增 `themes/<id>/`：
+
+| 文件 | |
+| --- | --- |
+| `<id>.nekotheme` | 单个 JSON，或包含 `theme.json`、`assets/`、`fonts/` 的 ZIP。`id` 与文件夹同名，不能和内置主题重名。必须写 `author`；`schemaVersion` 为 3 时还要写 `version`。 |
+| `preview.png`（或 `.jpg` / `.webp`） | 不超过 2 MB。主题有深浅两套时，把两套并排放在一张图里。 |
+| `README.md` | 可选：一段简介，写明最低需要哪个版本的 nekodrop。 |
+
+大小限制：JSON 256 KB，单张图 4 MB，单个字体 12 MB，整包 16 MB。全部字段见[主题制作指南](https://github.com/zheznanohana/nekodrop/blob/main/docs/wiki/Theme-Guide.md)，[`themes/pixel-pop`](themes/pixel-pop) 是一个只用单个 JSON 的完整例子。形状、图标、图片、雷达和动画需要 nekodrop v3.6.10 或更新版本，更旧的版本只用到配色、圆角和布局。
+
+提交前运行 `nekodrop.exe --validate-theme <id>.nekotheme`，再用 `nekodrop.exe --demo --theme=<id>.nekotheme` 看效果，加 `--dark` 看深色。只用你有权分发的图片和字体。发新版时调高 `version` 并替换文件。
+
+现在的客户端只读 `theme.json`。`styles.xaml`（旧版 WPF）和 `styles.css`（v3，已停用的 WebView 版）仍然接受，供旧版本使用，新客户端会忽略。
 
 ## Adapter experiments / 网卡实验包
 
