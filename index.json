@@ -831,10 +831,10 @@
           "en": "Neko Mouse"
         },
         "description": {
-          "zh": "用电脑键鼠控制 iPhone 或 iPad，按 Esc 返回。首次使用请按页面提示，在插件目录双击自带的 NekoMouse.exe 启动沙盒外助手。iPhone 需开启辅助触控。手动接管无需虚拟屏，自动跨屏需 Amyuni 驱动。",
-          "en": "Control an iPhone or iPad with your mouse and optional keyboard. Press Esc to return. Run the included NekoMouse.exe outside the sandbox from the plugin folder. iPhone requires AssistiveTouch. Automatic switching requires the Amyuni driver."
+          "zh": "用电脑键鼠控制 iPhone 或 iPad。蓝牙支持双设备时，滑入哪块虚拟屏就控制哪台。虚拟屏可选手机竖屏或平板横屏尺寸，支持重新识别滑入入口、调节屏幕边缘返回缓冲。内置可选的 Amyuni 虚拟屏驱动，安装需管理员确认。请双击插件目录中的 NekoMouse.exe 启动沙盒外助手。iPhone 需开启辅助触控。",
+          "en": "Control an iPhone or iPad with your PC. On compatible Bluetooth hardware, switch between two devices by moving into their virtual displays. Choose phone or tablet sizes, rescan entry edges and adjust the return buffer. The optional bundled Amyuni driver requires admin approval. Run NekoMouse.exe outside the sandbox. iPhone requires AssistiveTouch."
         },
-        "version": "0.9.2",
+        "version": "0.9.10",
         "minNekodrop": "3.8.2",
         "kind": "integration",
         "category": "tool",
@@ -853,9 +853,9 @@
         "settings": [],
         "publisher": "Neko Mouse"
       },
-      "download": "https://github.com/mdufu/nekodrop_qd/releases/download/v0.9.2/local.nekomouse-0.9.2.nekoplugin",
-      "sha256": "fb2d453e22f8fa47053c5788161a1fd150a1899780bb7d118c2b493e73ff5e90",
-      "size": 274513,
+      "download": "https://github.com/mdufu/nekodrop_qd/releases/download/v0.9.10/local.nekomouse-0.9.10.nekoplugin",
+      "sha256": "67629ed25b9a38f5f19345b0b78ef8311fd521b8bfb2c831d578ace3636fe177",
+      "size": 376329,
       "repo": "mdufu/nekodrop_qd"
     }
   ],
